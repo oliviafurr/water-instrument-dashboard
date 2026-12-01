@@ -30,7 +30,7 @@ page_header(
 df, is_real = get_data()
 data_banner(df, is_real)
 
-TIME_POINTS = ["Time Point 1", "Time Point 2", "Time Point 3"]
+TIME_POINTS = ["Assessment Time Point 1", "Assessment Time Point 2", "Assessment Time Point 3", "Assessment Time Point 4"]
 AC_NAMES = list(ANCHORING_CONCEPTS.keys())
 
 
