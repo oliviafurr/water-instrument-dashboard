@@ -21,7 +21,7 @@ from theme import (
 # Local accent for "warning" color (overconfident); kept here so theme.py stays focused.
 WARN_COLOR = "#FFBF47"
 
-st.set_page_config(page_title="Student Confidence", page_icon=None, layout="wide")
+st.set_page_config(page_title="My Confidence Results", page_icon=None, layout="wide")
 auth.require_login()
 inject_css()
 

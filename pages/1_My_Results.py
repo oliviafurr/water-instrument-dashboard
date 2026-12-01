@@ -30,7 +30,7 @@ from theme import (
 CONF_MID = 3.0
 PCT_MID = 50.0
 
-st.set_page_config(page_title="Anchoring Concept Trends", page_icon=None, layout="wide")
+st.set_page_config(page_title="My Results", page_icon=None, layout="wide")
 auth.require_login()
 inject_css()
 

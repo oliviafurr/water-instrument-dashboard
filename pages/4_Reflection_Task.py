@@ -23,7 +23,7 @@ from theme import (
     CC_COLOR, AC_COLOR, FLAG_COLOR, TEXT, TEXT_MUTED, BORDER, SURFACE, SURFACE_ALT,
 )
 
-st.set_page_config(page_title="Predicted vs. Actual", page_icon=None, layout="wide")
+st.set_page_config(page_title="Reflection Task", page_icon=None, layout="wide")
 auth.require_login()
 inject_css()
 
