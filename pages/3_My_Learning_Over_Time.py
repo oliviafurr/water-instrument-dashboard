@@ -104,9 +104,7 @@ st.markdown(
     f"""
     <div class="card">
         <p style="color:{TEXT_MUTED}; font-size:0.85rem; line-height:1.6; margin:0;">
-            Look for places where confidence sits well above correctness, which may
-            signal an alternate conception that feels convincing, or where both rise
-            together as understanding develops.
+            Look for places where confidence sits well above correctness. This may signal times when an alternate conception feels convincing but is not the most scientifically accurate response. Additionally, look to see that both confidence and correctness are increasing across sequential time points. If this is not true for you, take a look at some of the tailored learning resources or ask your Instructor/TA for guidance.
         </p>
     </div>
     """,
