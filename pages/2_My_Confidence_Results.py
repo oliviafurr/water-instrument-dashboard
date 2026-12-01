@@ -1,7 +1,6 @@
 """
 Page 2 — My Confidence Results
 Students' metacognitive calibration: how their confidence aligns with their actual performance.
-Renamed from "Confidence Trends" to disambiguate from page 4 (instructor calibration).
 """
 
 import streamlit as st
@@ -15,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import auth
 from data import ANCHORING_CONCEPTS, get_data
 from theme import (
-    inject_css, page_header, data_banner, sidebar_about, apply_plotly_theme,
+    inject_css, page_header, sidebar_about, apply_plotly_theme,
     CC_COLOR, AC_COLOR, FLAG_COLOR, AC_FADED_COLOR, TEXT, TEXT_MUTED, BORDER, SURFACE,
 )
 
@@ -48,32 +47,28 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-df, is_real = get_data()
-data_banner(df, is_real)
+df, _ = get_data()
 
-rng = np.random.default_rng(99)
-ac_names = list(ANCHORING_CONCEPTS.keys())
-# Use the descriptive title (e.g. "Atoms", "Bonding", "Intermolecular Forces")
-# instead of the AC number, so instructors can read the charts without having
-# to memorize which number maps to which concept.
-ac_short = [k.split(": ")[1] for k in ac_names]
-
+# Only Anchoring Concepts with both correctness and confidence data are shown.
+# No placeholder values are filled in for the others.
+ac_short = []
 actual_pct_correct = []
 avg_confidence = []
 
 for ac_name, ac_info in ANCHORING_CONCEPTS.items():
-    items_in_ac = [i for i in ac_info["items"] if i in df["item_id"].values]
-    if items_in_ac:
-        ac_df = df[df["item_id"].isin(items_in_ac)]
-        actual_pct_correct.append(round(ac_df["cc_pct"].mean(), 1))
-        conf_vals = ac_df["conf_mean"].dropna()
-        if len(conf_vals) > 0:
-            avg_confidence.append(round(conf_vals.mean(), 2))
-        else:
-            avg_confidence.append(round(float(rng.uniform(2.8, 4.5)), 2))
-    else:
-        actual_pct_correct.append(50.0)
-        avg_confidence.append(round(float(rng.uniform(2.8, 4.5)), 2))
+    ac_df = df[df["item_id"].isin(ac_info["items"])]
+    correct_vals = ac_df["cc_pct"].dropna()
+    conf_vals = ac_df["conf_mean"].dropna()
+    if correct_vals.empty or conf_vals.empty:
+        continue
+    # Descriptive title (e.g. "Atoms") instead of the AC number
+    ac_short.append(ac_name.split(": ")[1])
+    actual_pct_correct.append(round(correct_vals.mean(), 1))
+    avg_confidence.append(round(conf_vals.mean(), 2))
+
+if not ac_short:
+    st.info("No confidence data is available yet.")
+    st.stop()
 
 pct_correct = np.array(actual_pct_correct)
 avg_confidence = np.array(avg_confidence)

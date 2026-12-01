@@ -1,112 +1,77 @@
 """
 Page 3 — My Learning Over Time
-% correct vs. % confidence across the three assessment time points.
+% correct vs. confidence across the assessment time points.
 """
 
 import streamlit as st
 import plotly.graph_objects as go
-import numpy as np
 import sys
 import os
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import auth
-from data import ANCHORING_CONCEPTS, get_data
+from data import ANCHORING_CONCEPTS, ITEMS, TIME_POINTS, get_data
 from theme import (
-    inject_css, page_header, data_banner, sidebar_about, apply_plotly_theme,
+    inject_css, page_header, sidebar_about, apply_plotly_theme,
     CC_COLOR, AC_COLOR, TEXT, TEXT_MUTED,
 )
 
-st.set_page_config(page_title="Confidence Results", page_icon=None, layout="wide")
+st.set_page_config(page_title="My Learning Over Time", page_icon=None, layout="wide")
 auth.require_login()
 inject_css()
 
 page_header(
-    "My Confidence Results",
-    "Compare how correct and how confident your answers were across the three assessment time points.",
+    "My Learning Over Time",
+    "Compare how correct and how confident your answers were across the assessment time points.",
 )
 
-df, is_real = get_data()
-data_banner(df, is_real)
-
-TIME_POINTS = ["Assessment Time Point 1", "Assessment Time Point 2", "Assessment Time Point 3", "Assessment Time Point 4"]
-AC_NAMES = list(ANCHORING_CONCEPTS.keys())
+df, _ = get_data()
 
 
-# ── Data loading ──────────────────────────────────────────────────────────────
-def load_timepoint_data():
-    """Return (data, is_demo).
-
-    data[ac_name][time_point] = {"correct": pct, "confidence": pct}
-    A time point may be missing for an AC (or hold None) if that concept
-    wasn't assessed then.
-
-    TODO: replace the demo block with real values from your dataset.
-    """
-    rng = np.random.default_rng(55)
-    data = {
-        ac: {
-            tp: {
-                "correct": int(rng.integers(35, 85)),
-                "confidence": int(rng.integers(40, 90)),
-            }
-            for tp in TIME_POINTS
-        }
-        for ac in AC_NAMES
-    }
-    return data, True
+def items_for(ac_names):
+    """All item ids belonging to the given Anchoring Concepts."""
+    ids = []
+    for ac in ac_names:
+        if ac in ANCHORING_CONCEPTS:
+            ids += [i for i in ANCHORING_CONCEPTS[ac]["items"] if i in ITEMS]
+    return ids
 
 
-def series_for(data, selection: str, metric: str):
-    """Values for one metric across the time points. For 'All', average the
-    concepts that have a value at that time point."""
-    values = []
-    for tp in TIME_POINTS:
-        if selection == "All Anchoring Concepts":
-            vals = [
-                data[ac][tp][metric]
-                for ac in AC_NAMES
-                if tp in data.get(ac, {}) and data[ac][tp].get(metric) is not None
-            ]
-            values.append(round(sum(vals) / len(vals)) if vals else None)
-        else:
-            values.append(data.get(selection, {}).get(tp, {}).get(metric))
-    return values
-
-
-data, is_demo = load_timepoint_data()
-
-if is_demo:
-    st.markdown(
-        f"""
-        <div style="background: rgba(255, 191, 71, 0.12);
-                    border: 1px solid rgba(255, 191, 71, 0.55);
-                    border-left: 4px solid #FFBF47;
-                    border-radius: 8px; padding: 0.9rem 1.25rem; margin-bottom: 1.25rem;">
-            <p style="color:{TEXT}; font-size:0.9rem; line-height:1.6; margin:0;">
-                <strong style="color:#FFBF47;">Demo values.</strong>
-                The numbers below are simulated until the multi-time-point data is connected.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
+def summarize(ac_names):
+    """(% correct, % confidence) for a group of Anchoring Concepts, or None
+    for either value when there is no data. Confidence is the 1-5 average
+    shown as a percent of the maximum rating (5)."""
+    sub = df[df["item_id"].isin(items_for(ac_names))]
+    if sub.empty:
+        return None, None
+    correct = sub["cc_pct"].dropna()
+    conf = sub["conf_mean"].dropna()
+    return (
+        round(correct.mean()) if len(correct) else None,
+        round(conf.mean() / 5 * 100) if len(conf) else None,
     )
 
-# ── Controls ──────────────────────────────────────────────────────────────────
-selection = st.selectbox(
-    "Anchoring Concept",
-    ["All Anchoring Concepts"] + AC_NAMES,
-)
 
-correct_vals = series_for(data, selection, "correct")
-confidence_vals = series_for(data, selection, "confidence")
+# Only time points that have data are shown. Nothing is filled in.
+labels, correct_vals, confidence_vals = [], [], []
+for tp, acs in TIME_POINTS.items():
+    c, f = summarize(acs)
+    if c is None and f is None:
+        continue
+    labels.append(tp)
+    correct_vals.append(c)
+    confidence_vals.append(f)
+
+if not labels:
+    st.info("No assessment data is available yet.")
+    st.stop()
 
 # ── Grouped bar chart ─────────────────────────────────────────────────────────
 st.markdown("### % Correct vs. % Confidence")
 st.caption(
-    "Each pair of bars shows the share of questions answered correctly next to "
-    "how confident you reported being at that time point."
+    "Each pair of bars shows the percent of correct answers next to your average "
+    "confidence (rated 1 to 5) shown as a percent of the maximum rating."
 )
 
 fig = go.Figure()
@@ -116,7 +81,7 @@ for name, values, color in [
 ]:
     fig.add_trace(go.Bar(
         name=name,
-        x=TIME_POINTS,
+        x=labels,
         y=values,
         marker_color=color,
         text=[f"{v}%" if v is not None else "" for v in values],
@@ -131,7 +96,7 @@ fig.update_layout(
     height=380,
     margin=dict(l=0, r=0, t=20, b=60),
     yaxis=dict(range=[0, 110], title="Percent"),
-    legend=dict(orientation="h", y=-0.22, x=0.3),
+    legend=dict(orientation="h", y=-0.25, x=0.3),
 )
 st.plotly_chart(fig, use_container_width=True)
 
@@ -139,7 +104,7 @@ st.markdown(
     f"""
     <div class="card">
         <p style="color:{TEXT_MUTED}; font-size:0.85rem; line-height:1.6; margin:0;">
-            Look for time points where confidence sits well above correctness, which may
+            Look for places where confidence sits well above correctness, which may
             signal an alternate conception that feels convincing, or where both rise
             together as understanding develops.
         </p>

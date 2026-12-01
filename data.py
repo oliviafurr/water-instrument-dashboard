@@ -62,6 +62,14 @@ ANCHORING_CONCEPTS = {
         "description": "All physical and chemical changes are, in principle, reversible and often reach a state of dynamic equilibrium",
     },
 }
+# Which Anchoring Concepts were assessed at each time point.
+# Names must match the keys of ANCHORING_CONCEPTS exactly.
+TIME_POINTS = {
+    "Assessment Time Point 1": ["AC1: Atoms", "AC2: Bonding", "AC3: Structure & Function", "AC5: Reactions"],
+    "Assessment Time Point 2": ["AC4: Intermolecular Forces"],
+    "Assessment Time Point 3": ["AC6: Energy and Thermodynamics", "AC7: Kinetics"],
+    "Assessment Time Point 4": ["AC8: Equilibrium"],
+}
 
 # ── Item bank: question text, correct conception, alternate conceptions ────────
 # Drawn directly from the alternate conceptions bank document
