@@ -212,7 +212,7 @@ def _response_blocks_html(iid: int, row, item: dict,
         letter = chr(ord("A") + choice - 1)
         text = _choice_text(choice, correct, item)
         pill_class, role_tag = _pill_style(choice, correct)
-        selected_tag = " &middot; Student selected" if choice in selected else ""
+        selected_tag = " &middot; Selected" if choice in selected else ""
 
         blocks.append(
             f'<div style="margin-bottom:0.6rem;">'
