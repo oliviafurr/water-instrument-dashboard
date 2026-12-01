@@ -490,7 +490,7 @@ ITEMS = {
     },
 }
 
-# ── Tailored resources: mapped to prominent ACs ───────────────────────────────
+# ── Tailored resources: mapped to ACs ───────────────────────────────
 # Format: item_id → list of {ac, title, type, url, description, asset_note}
 RESOURCES = {
     1: [

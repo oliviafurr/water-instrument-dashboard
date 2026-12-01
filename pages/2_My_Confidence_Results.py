@@ -35,12 +35,12 @@ st.markdown(
     <div class="card">
         <p style="color:{TEXT}; font-size:0.9rem; line-height:1.6; margin:0;">
             Confidence ratings collected alongside the Water Instrument let you examine
-            students' metacognitive calibration. Students who are
-            <strong style="color:{FLAG_COLOR};">overconfident</strong> in alternate conceptions
-            (high confidence and a wrong answer) may be a particular instructional challenge.
-            Students who are
+            your metacognitive calibration. Areas where you are
+            <strong style="color:{FLAG_COLOR};">overconfident</strong>
+            (high confidence and a wrong answer) are good places to focus your learning because there is a misalignment between your confidence and actual performance.
+            Areas where you are
             <strong style="color:{AC_COLOR};">underconfident</strong> in correct answers
-            may benefit from encouragement and/or explicit reinforcement of what they already know.
+            may benefit from explicit reinforcement of what you already know.
         </p>
     </div>
     """,
@@ -109,7 +109,7 @@ with col1:
     st.markdown(
         f"<p style='color:{TEXT_MUTED}; font-size:0.83rem; line-height:1.5; "
         f"margin:-0.25rem 0 0 0;'>"
-        f"Students felt most confident in <strong style='color:{TEXT};'>"
+        f"You felt most confident in <strong style='color:{TEXT};'>"
         f"{ac_short[top_conf]}</strong> ({avg_confidence[top_conf]:.1f}/5) and "
         f"least confident in <strong style='color:{TEXT};'>{ac_short[low_conf]}</strong> "
         f"({avg_confidence[low_conf]:.1f}/5). High confidence does not always mean high "
@@ -148,11 +148,11 @@ with col2:
     st.markdown(
         f"<p style='color:{TEXT_MUTED}; font-size:0.83rem; line-height:1.5; "
         f"margin:-0.25rem 0 0 0;'>"
-        f"Students performed best in <strong style='color:{TEXT};'>"
+        f"You performed best in <strong style='color:{TEXT};'>"
         f"{ac_short[top_pct]}</strong> ({pct_correct[top_pct]:.0f}%) and weakest in "
         f"<strong style='color:{TEXT};'>{ac_short[low_pct]}</strong> "
         f"({pct_correct[low_pct]:.0f}%). The Anchoring Concept Trends page can show you "
-        f"which specific items drove these numbers."
+        f"which specific questions drove these numbers."
         f"</p>",
         unsafe_allow_html=True,
     )
@@ -256,20 +256,20 @@ if overconfident:
     overconf_phrase = (
         f"<strong style='color:{FLAG_COLOR};'>{', '.join(overconfident)}</strong> "
         f"{'falls' if len(overconfident) == 1 else 'fall'} in the overconfident "
-        f"quadrant. Students believe they understand more than the data suggests; "
+        f"quadrant. You may be more confident than the data suggests; "
         f"addressing alternate conceptions in {'this area' if len(overconfident) == 1 else 'these areas'} "
-        f"may have outsized impact since students could be less likely to seek out corrections."
+        f"may have a larger impact on your understanding."
     )
 else:
     overconf_phrase = (
-        "No concepts fall in the overconfident quadrant. When students hold alternate "
-        "conceptions, they appear to know it, which makes those concepts easier to address."
+        "No concepts fall in the overconfident quadrant. When you confidently hold alternate "
+        "conceptions, it is important to address them."
     )
 
 if underconfident:
     underconf_phrase = (
-        f" Students are <strong style='color:{AC_COLOR};'>underconfident</strong> in "
-        f"{', '.join(underconfident)}, where encouraging them or reinforcing what they already know may pay off."
+        f" You are <strong style='color:{AC_COLOR};'>underconfident</strong> in "
+        f"{', '.join(underconfident)}, where reinforcing what you already know may pay off."
     )
 else:
     underconf_phrase = ""
@@ -283,8 +283,8 @@ st.markdown(
 # ── Calibration gap bar ───────────────────────────────────────────────────────
 st.markdown("### Calibration gap by AC")
 st.caption(
-    "Positive bars mean students are more confident than accurate. "
-    "Negative bars mean they are underconfident."
+    "Positive bars mean you are more confident than accurate. "
+    "Negative bars mean you are underconfident."
 )
 
 gap_colors = [
@@ -338,8 +338,8 @@ st.markdown(
     f"<p style='color:{TEXT_MUTED}; font-size:0.83rem; line-height:1.5; "
     f"margin:-0.25rem 0 0 0;'>"
     f"{over_phrase}{under_phrase}"
-    f"Positive gaps deserve more instructional attention than negative ones, since "
-    f"students who are wrong-but-confident may struggle to identify study targets or seek assistance."
+    f"Positive gaps deserve more attention than negative ones, since "
+    f"when you are wrong-but-confident, you may not realize it and may struggle to identify study targets."
     f"</p>",
     unsafe_allow_html=True,
 )
@@ -348,10 +348,9 @@ st.markdown(
     f"""
     <div class="card">
         <p style="color:{TEXT}; font-size:0.85rem; line-height:1.6; margin:0;">
-            <strong>Where to focus:</strong> Anchoring Concepts where students are
-            simultaneously overconfident and hold prominent alternate conceptions are
-            the highest-priority targets. Students who confident in alternate conceptions are less
-            likely to seek out help from you or spend more time building correct ideas.
+            <strong>Where to focus:</strong> Anchoring Concepts where you are
+            simultaneously overconfident are
+            the highest-priority targets.
         </p>
     </div>
     """,
