@@ -74,7 +74,7 @@ st.markdown(
 )
 
 page_header(
-    "Predicted vs. actual",
+    "Reflection Task",
     "Start here. Predict your students' performance before seeing the data, then explore the gaps.",
 )
 

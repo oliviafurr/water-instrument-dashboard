@@ -3,7 +3,7 @@ Page 1 — My Results
 Per-item response distributions organized by ACS Anchoring Concept, with click-to-expand
 item detail (question text, selected and correct conceptions, vocabulary notes, tailored resources).
 
-Questions are flagged (▲) when students were overconfident: average confidence is
+Questions are flagged (▲) when you were overconfident: average confidence is
 high while the percent correct is low. Vocabulary notes and tailored resources are
 shown for any question where an incorrect response was selected.
 
@@ -35,7 +35,7 @@ auth.require_login()
 inject_css()
 
 page_header(
-    "Anchoring Concept Trends",
+    "My Results",
     "Response distributions for every question, with expandable details and tailored resources. Vocabulary notes and tailored learning resources are available in the full detail dropdown for any question where you selected an incorrect response. Questions are where you were overconfident are flagged (▲), meaning that your reported confidence was high yet you selected an incorrect response.",
 )
 

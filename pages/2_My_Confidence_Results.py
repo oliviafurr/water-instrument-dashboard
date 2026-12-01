@@ -26,7 +26,7 @@ auth.require_login()
 inject_css()
 
 page_header(
-    "Student confidence",
+    "My Confidence Results",
     "How well does student confidence align with their actual performance?",
 )
 
