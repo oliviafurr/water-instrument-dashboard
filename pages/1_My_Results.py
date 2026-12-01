@@ -181,70 +181,47 @@ def render_resource_card(res: dict) -> str:
         f'<span class="label">Asset framing</span>{res["asset_note"]}</div>'
         f'</div>'
     )
-
-
-def _choice_text(choice: int, correct: int, item: dict) -> str:
-    """Return the conception text for a given answer choice (1..4).
-
-    The alternate_conceptions list is stored in choice-number order
-    (skipping the correct choice), so for correct=3 the wrong choices
-    are [1, 2, 4] and map to alternate_conceptions[0], [1], [2].
-    """
-    if choice == correct:
-        return item["correct_conception"]
-    wrong_choices = [c for c in range(1, 5) if c != correct]
-    try:
-        ac_idx = wrong_choices.index(choice)
-        return item["alternate_conceptions"][ac_idx]
-    except (ValueError, IndexError):
-        return ""
-
-
-def render_inline_summary(iid: int, row, item: dict) -> None:
-    """Compact summary shown under each question label.
-    Walks A..D order. Shows the correct conception always, plus any alternate
-    conception that at least one student selected."""
+def _response_blocks_html(iid: int, row, item: dict,
+                          text_color: str, font_size: str, indent: str) -> str:
+    """Build the pills for one question: every response students selected
+    (in A..D order), then the correct conception if it wasn't among them."""
     counts = row["choice_counts"]
     correct = CORRECT_ANSWERS[iid]
     prominent_set = _prominent_set(row)
     n_choices = 1 + len(item["alternate_conceptions"])
 
+    selected = [c for c in range(1, n_choices + 1) if counts.get(c, 0) > 0]
+    ordered = selected if correct in selected else selected + [correct]
+
     blocks = []
-    for choice in (1, 2, 3, 4):
-        if choice > n_choices:
-            continue
-
-        count = counts.get(choice, 0)
-        is_correct = choice == correct
-
-        # Skip alternate conceptions nobody selected
-        if not is_correct and count == 0:
-            continue
-
+    for choice in ordered:
         letter = chr(ord("A") + choice - 1)
         text = _choice_text(choice, correct, item)
         pill_class, role_tag = _pill_style(choice, correct, prominent_set)
-        selected_tag = " &middot; Student selected" if count > 0 else ""
+        selected_tag = " &middot; Student selected" if choice in selected else ""
 
         blocks.append(
             f'<div style="margin-bottom:0.6rem;">'
             f'<span class="{pill_class}">{letter} &middot; '
             f'<span style="font-weight:600;">{role_tag}</span>{selected_tag}</span>'
-            f'<p style="color:{TEXT_MUTED}; font-size:0.82rem; line-height:1.5; '
-            f'margin:0.3rem 0 0 0;">{text}</p>'
+            f'<p style="color:{text_color}; font-size:{font_size}; line-height:1.5; '
+            f'margin:0.3rem 0 0 {indent};">{text}</p>'
             f'</div>'
         )
+    return "".join(blocks)
 
-    st.markdown("".join(blocks), unsafe_allow_html=True)
+
+def render_inline_summary(iid: int, row, item: dict) -> None:
+    """Compact summary shown under each question label."""
+    st.markdown(
+        _response_blocks_html(iid, row, item, TEXT_MUTED, "0.82rem", "0"),
+        unsafe_allow_html=True,
+    )
 
 
 def render_full_detail(iid: int, row, item: dict, is_flagged: bool) -> None:
-    """Full item detail: question text, all conceptions in A..D order,
-    vocabulary note, and tailored resources."""
-    correct = CORRECT_ANSWERS[iid]
-    prominent_set = _prominent_set(row)
-    n_choices = 1 + len(item["alternate_conceptions"])
-
+    """Full item detail: question text, the selected response(s) plus the
+    correct one if needed, vocabulary note, and tailored resources."""
     # Question text
     st.markdown(
         f'<p style="font-size:1rem; font-weight:500; color:{TEXT}; '
@@ -252,22 +229,11 @@ def render_full_detail(iid: int, row, item: dict, is_flagged: bool) -> None:
         unsafe_allow_html=True,
     )
 
-    # All conceptions in A..D order
-    for choice in (1, 2, 3, 4):
-        if choice > n_choices:
-            continue
-        letter = chr(ord("A") + choice - 1)
-        text = _choice_text(choice, correct, item)
-        pill_class, role_tag = _pill_style(choice, correct, prominent_set)
-
-        st.markdown(
-            f'<div style="margin-bottom:0.6rem;">'
-            f'<span class="{pill_class}">{letter} &middot; {role_tag}</span>'
-            f'<p style="color:{TEXT}; font-size:0.88rem; line-height:1.5; '
-            f'margin:0.3rem 0 0 0.5rem;">{text}</p>'
-            f'</div>',
-            unsafe_allow_html=True,
-        )
+    # Selected response(s), then the correct conception if not selected
+    st.markdown(
+        _response_blocks_html(iid, row, item, TEXT, "0.88rem", "0.5rem"),
+        unsafe_allow_html=True,
+    )
 
     # Vocabulary notes follow the same gating rule as tailored resources:
     # only surface them when the item has at least one prominent AC.
@@ -298,6 +264,26 @@ def render_full_detail(iid: int, row, item: dict, is_flagged: bool) -> None:
             "The resource library grows as CER literature and tools expand.</p>",
             unsafe_allow_html=True,
         )
+
+def _choice_text(choice: int, correct: int, item: dict) -> str:
+    """Return the conception text for a given answer choice (1..4).
+
+    The alternate_conceptions list is stored in choice-number order
+    (skipping the correct choice), so for correct=3 the wrong choices
+    are [1, 2, 4] and map to alternate_conceptions[0], [1], [2].
+    """
+    if choice == correct:
+        return item["correct_conception"]
+    wrong_choices = [c for c in range(1, 5) if c != correct]
+    try:
+        ac_idx = wrong_choices.index(choice)
+        return item["alternate_conceptions"][ac_idx]
+    except (ValueError, IndexError):
+        return ""
+
+
+
+
 
 
 # ── Per-AC blocks ─────────────────────────────────────────────────────────────
