@@ -362,8 +362,7 @@ def sidebar_about():
         f"""
         <div class="sidebar-info" style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid {BORDER};">
             <strong style="color:{TEXT};">About</strong><br>
-            Built to bridge the researcher and practitioner gap by connecting
-            Water Instrument outputs to evidence-based instructional supports.
+            Built to support students in actively interpreting their own assessment data and developing metacognitive reflection skills.  
             <br><br>
             Balabanoff Research Group, University of Louisville.
         </div>

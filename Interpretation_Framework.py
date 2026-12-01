@@ -117,12 +117,7 @@ st.markdown(
     <div class="card" style="margin-top:1.25rem;">
         <p style="color:{TEXT_MUTED}; font-size:0.82rem; line-height:1.6; margin:0;">
             <strong style="color:{TEXT};">Why does this tool exist?</strong>
-            Instructors can usually identify gaps in student understanding. The harder
-            step is moving from <em>what to notice</em> to <em>what to do next</em>. This
-            dashboard is built around that step. The
-            <span style="color:{CC_COLOR};">tailored resources</span> on the
-            Anchoring Concepts Trends page connect each prominent pattern in your data to a
-            specific piece of literature or an evidence-based pedagogical tool.
+            It is important to support growth mindset in the academic setting. This tool helps you build upon what you already know to form a more scientifically accurate understadning of chemistry through metacognitive reflection and tailored learning resources.
         </p>
     </div>
     """,
