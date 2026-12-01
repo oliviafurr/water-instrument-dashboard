@@ -36,7 +36,7 @@ inject_css()
 
 page_header(
     "Anchoring Concept Trends",
-    "Response distributions for every question, with expandable details and tailored resources.",
+    "Response distributions for every question, with expandable details and tailored resources. Vocabulary notes and tailored learning resources are available in the full detail dropdown for any question where you selected an incorrect response. Questions are where you were overconfident are flagged (▲), meaning that your reported confidence was high yet you selected an incorrect response.",
 )
 
 df, is_real = get_data()
@@ -63,7 +63,7 @@ with c1:
 with c2:
     st.markdown(
         f'<div class="stat"><div class="num flag">{flagged_count}</div>'
-        f'<div class="label">Questions Where Students Were Overconfident</div></div>',
+        f'<div class="label">Questions Where You Were Overconfident</div></div>',
         unsafe_allow_html=True,
     )
 with c3:
@@ -142,7 +142,7 @@ st.markdown(
     <div class="legend-row">
         <span><span class="legend-dot" style="background:{CC_COLOR};"></span> Most Correct Conception</span>
         <span><span class="legend-dot" style="background:{AC_FADED_COLOR};"></span> Alternate Conception</span>
-        <span style="color:{FLAG_COLOR}; font-weight:600;">▲ Students were overconfident</span>
+        <span style="color:{FLAG_COLOR}; font-weight:600;">▲ You were overconfident</span>
     </div>
     """,
     unsafe_allow_html=True,
