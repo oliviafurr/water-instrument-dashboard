@@ -1,7 +1,11 @@
 """
 Page 1 — My Results
 Per-item response distributions organized by ACS Anchoring Concept, with click-to-expand
-item detail (question text, alternate conceptions, vocabulary notes, tailored resources).
+item detail (question text, selected and correct conceptions, vocabulary notes, tailored resources).
+
+Questions are flagged (▲) when students were overconfident: average confidence is
+high while the percent correct is low. Vocabulary notes and tailored resources are
+shown for any question where an incorrect response was selected.
 
 When the user arrives via a "View flagged items in {AC}" button on the
 Predicted vs. Actual page, st.session_state["preselect_ac"] is set; this page
@@ -18,8 +22,13 @@ import auth
 from data import ANCHORING_CONCEPTS, ITEMS, RESOURCES, CORRECT_ANSWERS, get_data
 from theme import (
     inject_css, page_header, data_banner, sidebar_about,
-    CC_COLOR, AC_COLOR, AC_FADED_COLOR, FLAG_COLOR, TEXT_MUTED, TEXT,
+    CC_COLOR, AC_FADED_COLOR, FLAG_COLOR, TEXT_MUTED, TEXT,
 )
+
+# A question is flagged as overconfident when average confidence is ABOVE
+# CONF_MID (Likert 1..5) and percent correct is BELOW PCT_MID (0..100).
+CONF_MID = 3.0
+PCT_MID = 50.0
 
 st.set_page_config(page_title="Anchoring Concept Trends", page_icon=None, layout="wide")
 auth.require_login()
@@ -33,8 +42,13 @@ page_header(
 df, is_real = get_data()
 data_banner(df, is_real)
 
+# Overconfidence flag per question. Missing confidence or correctness data
+# compares as False, so those questions are simply not flagged.
+df = df.copy()
+df["overconfident"] = (df["conf_mean"] > CONF_MID) & (df["cc_pct"] < PCT_MID)
+
 # ── Summary stats ─────────────────────────────────────────────────────────────
-flagged_df = df[df["prominent_ac"] == True]
+flagged_df = df[df["overconfident"]]
 total_items = len(df)
 flagged_count = len(flagged_df)
 resource_count = sum(len(v) for v in RESOURCES.values())
@@ -49,7 +63,7 @@ with c1:
 with c2:
     st.markdown(
         f'<div class="stat"><div class="num flag">{flagged_count}</div>'
-        f'<div class="label">Questions with Prominent Alternate Conceptions</div></div>',
+        f'<div class="label">Questions Where Students Were Overconfident</div></div>',
         unsafe_allow_html=True,
     )
 with c3:
@@ -62,38 +76,30 @@ with c3:
 st.markdown("<br>", unsafe_allow_html=True)
 
 # ── Cross-page preselect ─────────────────────────────────────────────────────
-# When the user clicked "View flagged items in {AC}" on Predicted vs. Actual,
-# session_state["preselect_ac"] is the AC name. We pop it (one-shot), then
-# overwrite the multiselect's persisted state so the next render shows that
-# AC alone. After the user changes the multiselect, their choice persists
-# normally (Streamlit keeps widget state by key).
 _preselect_ac = st.session_state.pop("preselect_ac", None)
 if _preselect_ac and _preselect_ac in ANCHORING_CONCEPTS:
     st.session_state["ac_filter_widget"] = [_preselect_ac]
 
 # ── Controls ──────────────────────────────────────────────────────────────────
 SORT_OPTIONS = [
-    ("Question Number",                       "item_number"),
-    ("Prominent Alternate Conceptions First", "prominent_first"),
+    ("Question Number",               "item_number"),
+    ("Overconfident Questions First", "flagged_first"),
 ]
 SORT_LABELS = [label for label, _ in SORT_OPTIONS]
 SORT_LABEL_TO_KEY = {label: key for label, key in SORT_OPTIONS}
 
-# Preset groups of Anchoring Concepts. Edit the labels and the names inside
-# each list. The names must match the Anchoring Concept names EXACTLY
-# (same spelling, capitalization and punctuation as in the multiselect below).
-# None means "all concepts".
+# Preset groups of Anchoring Concepts. Names must match the Anchoring Concept
+# names EXACTLY. None means "all concepts".
 AC_PRESETS = {
     "All Anchoring Concepts": None,
     "Assessment Time Point 1": ["AC1: Atoms", "AC2: Bonding", "AC3: Structure & Function", "AC5: Reactions"],
-    "Assessment Time Point 2": ["AC4: Intermolecular Forces",],
+    "Assessment Time Point 2": ["AC4: Intermolecular Forces"],
     "Assessment Time Point 3": ["AC6: Energy and Thermodynamics", "AC7: Kinetics"],
     "Assessment Time Point 4": ["AC8: Equilibrium"],
 }
 
 ALL_ACS = list(ANCHORING_CONCEPTS.keys())
 
-# Start with every concept selected the first time the page loads.
 if "ac_filter_widget" not in st.session_state:
     st.session_state["ac_filter_widget"] = ALL_ACS
 
@@ -104,7 +110,6 @@ def _apply_preset():
     if names is None:
         st.session_state["ac_filter_widget"] = ALL_ACS
     else:
-        # Keep only names that really exist, so a typo can't crash the page.
         st.session_state["ac_filter_widget"] = [n for n in names if n in ANCHORING_CONCEPTS]
 
 
@@ -116,7 +121,7 @@ with col_ctrl1:
     )
     sort_key = SORT_LABEL_TO_KEY[sort_label]
 with col_ctrl2:
-    show_flagged_only = st.checkbox("Show Flagged Questions Only", value=False)
+    show_flagged_only = st.checkbox("Show Overconfident Questions Only", value=False)
 with col_ctrl3:
     st.selectbox(
         "Quick view: preset Anchoring Concepts",
@@ -136,9 +141,8 @@ st.markdown(
     f"""
     <div class="legend-row">
         <span><span class="legend-dot" style="background:{CC_COLOR};"></span> Most Correct Conception</span>
-        <span><span class="legend-dot" style="background:{AC_COLOR};"></span> Prominent Alternate Conception</span>
         <span><span class="legend-dot" style="background:{AC_FADED_COLOR};"></span> Alternate Conception</span>
-        <span style="color:{FLAG_COLOR}; font-weight:600;">▲ Flagged for follow-up</span>
+        <span style="color:{FLAG_COLOR}; font-weight:600;">▲ Students were overconfident</span>
     </div>
     """,
     unsafe_allow_html=True,
@@ -146,25 +150,34 @@ st.markdown(
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
-def _prominent_set(row) -> set:
-    """Return the set of choice numbers (1..4) flagged as prominent for this
-    row. Empty set when no AC crosses the prominence threshold."""
-    raw = row.get("prominent_choices")
-    if raw is None:
-        return set()
-    try:
-        return {int(c) for c in raw if c is not None}
-    except TypeError:
-        return set()
+def _got_wrong(iid: int, row) -> bool:
+    """True when an incorrect response was selected for this question."""
+    correct = CORRECT_ANSWERS[iid]
+    return any(n > 0 for c, n in row["choice_counts"].items() if c != correct)
 
 
-def _pill_style(choice: int, correct: int, prominent_set: set):
+def _pill_style(choice: int, correct: int):
     """Return (pill_class, role_tag) for a given answer choice."""
     if choice == correct:
         return "pill cc", "Most Correct Conception"
-    if choice in prominent_set:
-        return "pill prominent", "Prominent Alternate Conception"
     return "pill ac", "Alternate Conception"
+
+
+def _choice_text(choice: int, correct: int, item: dict) -> str:
+    """Return the conception text for a given answer choice (1..4).
+
+    The alternate_conceptions list is stored in choice-number order
+    (skipping the correct choice), so for correct=3 the wrong choices
+    are [1, 2, 4] and map to alternate_conceptions[0], [1], [2].
+    """
+    if choice == correct:
+        return item["correct_conception"]
+    wrong_choices = [c for c in range(1, 5) if c != correct]
+    try:
+        ac_idx = wrong_choices.index(choice)
+        return item["alternate_conceptions"][ac_idx]
+    except (ValueError, IndexError):
+        return ""
 
 
 def render_resource_card(res: dict) -> str:
@@ -181,13 +194,14 @@ def render_resource_card(res: dict) -> str:
         f'<span class="label">Asset framing</span>{res["asset_note"]}</div>'
         f'</div>'
     )
+
+
 def _response_blocks_html(iid: int, row, item: dict,
                           text_color: str, font_size: str, indent: str) -> str:
     """Build the pills for one question: every response students selected
     (in A..D order), then the correct conception if it wasn't among them."""
     counts = row["choice_counts"]
     correct = CORRECT_ANSWERS[iid]
-    prominent_set = _prominent_set(row)
     n_choices = 1 + len(item["alternate_conceptions"])
 
     selected = [c for c in range(1, n_choices + 1) if counts.get(c, 0) > 0]
@@ -197,7 +211,7 @@ def _response_blocks_html(iid: int, row, item: dict,
     for choice in ordered:
         letter = chr(ord("A") + choice - 1)
         text = _choice_text(choice, correct, item)
-        pill_class, role_tag = _pill_style(choice, correct, prominent_set)
+        pill_class, role_tag = _pill_style(choice, correct)
         selected_tag = " &middot; Student selected" if choice in selected else ""
 
         blocks.append(
@@ -219,37 +233,36 @@ def render_inline_summary(iid: int, row, item: dict) -> None:
     )
 
 
-def render_full_detail(iid: int, row, item: dict, is_flagged: bool) -> None:
+def render_full_detail(iid: int, row, item: dict, got_wrong: bool) -> None:
     """Full item detail: question text, the selected response(s) plus the
-    correct one if needed, vocabulary note, and tailored resources."""
-    # Question text
+    correct one if needed, and (when an incorrect response was selected)
+    the vocabulary note and tailored resources."""
     st.markdown(
         f'<p style="font-size:1rem; font-weight:500; color:{TEXT}; '
         f'margin:0 0 0.9rem 0; line-height:1.5;">{item["text"]}</p>',
         unsafe_allow_html=True,
     )
 
-    # Selected response(s), then the correct conception if not selected
     st.markdown(
         _response_blocks_html(iid, row, item, TEXT, "0.88rem", "0.5rem"),
         unsafe_allow_html=True,
     )
 
-    # Vocabulary notes follow the same gating rule as tailored resources:
-    # only surface them when the item has at least one prominent AC.
-    if is_flagged and item.get("vocab_note"):
+    if not got_wrong:
+        return
+
+    if item.get("vocab_note"):
         st.markdown(
             f'<div class="note"><span class="label">Vocabulary</span>'
             f'{item["vocab_note"]}</div>',
             unsafe_allow_html=True,
         )
 
-    # Tailored resources (only for flagged items)
-    if is_flagged and iid in RESOURCES:
+    if iid in RESOURCES:
         st.markdown(
             f'<p style="color:{TEXT_MUTED}; font-size:0.82rem; line-height:1.5; '
             f'margin:0.9rem 0 0.4rem 0;">'
-            "Tailored pedagogical resources for this prominent alternate conception. "
+            "Tailored pedagogical resources for this question. "
             "These are framed positioning alternate conceptions as "
             "productive starting points rather than errors to correct."
             "</p>",
@@ -257,33 +270,13 @@ def render_full_detail(iid: int, row, item: dict, is_flagged: bool) -> None:
         )
         resources_html = "".join(render_resource_card(res) for res in RESOURCES[iid])
         st.markdown(resources_html, unsafe_allow_html=True)
-    elif is_flagged:
+    else:
         st.markdown(
             f'<p style="color:{TEXT_MUTED}; font-size:0.82rem; margin-top:0.9rem;">'
-            "Resources for this alternate conception are being developed. "
+            "Resources for this question are being developed. "
             "The resource library grows as CER literature and tools expand.</p>",
             unsafe_allow_html=True,
         )
-
-def _choice_text(choice: int, correct: int, item: dict) -> str:
-    """Return the conception text for a given answer choice (1..4).
-
-    The alternate_conceptions list is stored in choice-number order
-    (skipping the correct choice), so for correct=3 the wrong choices
-    are [1, 2, 4] and map to alternate_conceptions[0], [1], [2].
-    """
-    if choice == correct:
-        return item["correct_conception"]
-    wrong_choices = [c for c in range(1, 5) if c != correct]
-    try:
-        ac_idx = wrong_choices.index(choice)
-        return item["alternate_conceptions"][ac_idx]
-    except (ValueError, IndexError):
-        return ""
-
-
-
-
 
 
 # ── Per-AC blocks ─────────────────────────────────────────────────────────────
@@ -295,19 +288,18 @@ for ac_name, ac_info in ANCHORING_CONCEPTS.items():
     ac_df = df[df["item_id"].isin(ac_items)].copy()
 
     if show_flagged_only:
-        ac_df = ac_df[ac_df["prominent_ac"] == True]
+        ac_df = ac_df[ac_df["overconfident"]]
         if ac_df.empty:
             continue
 
-    if sort_key == "prominent_first":
-        # Flagged items first; within each group, fall back to item number.
-        ac_df = ac_df.sort_values(["prominent_ac", "item_id"], ascending=[False, True])
-    else:  # item_number, default
+    if sort_key == "flagged_first":
+        ac_df = ac_df.sort_values(["overconfident", "item_id"], ascending=[False, True])
+    else:
         ac_df = ac_df.sort_values("item_id")
 
-    n_flagged_in_ac = int(ac_df["prominent_ac"].sum())
+    n_flagged_in_ac = int(ac_df["overconfident"].sum())
     flag_html = (
-        f'<span class="flag-badge">{n_flagged_in_ac} flagged</span>'
+        f'<span class="flag-badge">{n_flagged_in_ac} overconfident</span>'
         if n_flagged_in_ac > 0 else ""
     )
 
@@ -323,9 +315,9 @@ for ac_name, ac_info in ANCHORING_CONCEPTS.items():
     for _, row in ac_df.iterrows():
         iid = int(row["item_id"])
         item = ITEMS[iid]
-        is_flagged = bool(row["prominent_ac"])
+        is_flagged = bool(row["overconfident"])
+        got_wrong = _got_wrong(iid, row)
 
-        # Question label
         flag_suffix = "  ▲" if is_flagged else ""
         st.markdown(
             f'<p style="font-size:0.95rem; font-weight:600; margin:0.8rem 0 0.3rem 0; '
@@ -334,13 +326,12 @@ for ac_name, ac_info in ANCHORING_CONCEPTS.items():
         )
         render_inline_summary(iid, row, item)
 
-        # Click-to-expand: full question text, all conceptions, vocab, resources
         expander_label = (
             f"Full detail and resources for Question {iid}"
-            if is_flagged
+            if got_wrong
             else f"Full detail for Question {iid}"
         )
         with st.expander(expander_label):
-            render_full_detail(iid, row, item, is_flagged)
+            render_full_detail(iid, row, item, got_wrong)
 
 sidebar_about()
