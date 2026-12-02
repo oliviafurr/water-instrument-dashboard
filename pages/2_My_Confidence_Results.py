@@ -352,7 +352,7 @@ st.markdown(
     <div class="card">
         <p style="color:{TEXT}; font-size:0.85rem; line-height:1.6; margin:0;">
             <strong>Where to focus:</strong> Anchoring Concepts where you are
-            simultaneously overconfident are
+            consistently overconfident are
             the highest-priority targets.
         </p>
     </div>
