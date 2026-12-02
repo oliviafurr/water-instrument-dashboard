@@ -495,7 +495,6 @@ ITEMS = {
 RESOURCES = {
     1: [
         {
-            "ac": "Isotopes of the same element have a different number of electrons",
             "title": "Isotopes and Atomic Mass",
             "type": "Simulation",
             "url": "https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass ",
@@ -503,7 +502,6 @@ RESOURCES = {
             "asset_note": "Students correctly understand that isotopes are related atoms. Build on this to clarify which subatomic particle count changes and which stays the same.",
         },
         {
-            "ac": "Deuterium takes up more space than hydrogen",
             "title": "Isotopes and Atomic Mass",
             "type": "Simulation",
             "url": "https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass ",
