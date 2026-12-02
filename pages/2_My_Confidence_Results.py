@@ -52,6 +52,7 @@ df, _ = get_data()
 # Only Anchoring Concepts with both correctness and confidence data are shown.
 # No placeholder values are filled in for the others.
 ac_short = []
+ac_code = []
 actual_pct_correct = []
 avg_confidence = []
 
@@ -63,6 +64,7 @@ for ac_name, ac_info in ANCHORING_CONCEPTS.items():
         continue
     # Descriptive title (e.g. "Atoms") instead of the AC number
     ac_short.append(ac_name.split(": ")[1])
+    ac_code.append(ac_name.split(": ")[0])
     actual_pct_correct.append(round(correct_vals.mean(), 1))
     avg_confidence.append(round(conf_vals.mean(), 2))
 
@@ -211,11 +213,12 @@ fig_scatter.add_trace(go.Scatter(
     x=avg_confidence,
     y=pct_correct,
     mode="markers+text",
-    text=ac_short,
+    text=ac_code,
+    customdata=ac_short,
     textposition="top center",
     textfont=dict(color=TEXT),
     marker=dict(color=colors, size=16, line=dict(width=1.5, color=SURFACE)),
-    hovertemplate="<b>%{text}</b><br>Avg confidence: %{x:.2f}/5<br>% correct: %{y:.1f}%<extra></extra>",
+    hovertemplate="<b>%{text}: %{customdata}</b><br>Avg confidence: %{x:.2f}/5<br>% correct: %{y:.1f}%<extra></extra>",
 ))
 
 # Quadrant labels positioned at each quadrant's center.
