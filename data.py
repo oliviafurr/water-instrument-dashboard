@@ -770,7 +770,7 @@ RESOURCES = {
             "asset_note": "Heating curves can be a new way to think about processes that you are very familiar with in your daily life. Use this video to slow down and reflect on how your own experiences with water can be explained by thinking with a heating curve.",
         },
         {
-            "title": "Fighting Frost WIth Ice",
+            "title": "Fighting Frost With Ice",
             "type": "Reading",
             "url": "https://www.acs.org/education/chemmatters/articles/fighting-frost-with-ice.html",
             "description": "This chemistry magazine article talks about how the underlying chemical principles associated with phase change helped to inspire methods of protecting crops during icy weather.",
@@ -779,22 +779,20 @@ RESOURCES = {
     ],
     22: [
         {
-            "ac": "Oxygen and hydrogen exist naturally as monatomic elements",
-            "title": "What you see is what you learn? The role of visual model comprehension for academic success in chemistry",
-            "type": "Research Article",
-            "url": "https://pubs.rsc.org/en/content/articlehtml/2019/rp/c9rp00016j",
-            "description": "Examines how students interpret particulate diagrams, including where monatomic vs. diatomic representations cause confusion.",
-            "asset_note": "Students reading H2O as H + H + O are interpreting a real representation. Build toward the distinction between elemental symbols in a formula vs. the natural diatomic form of H and O.",
+            "title": "The Diatomic Elements",
+            "type": "Reading",
+            "url": "https://www.labxchange.org/library/items/lb:LabXchange:17c14aed:html:1",
+            "description": "Explanation of what diatomic elements are and common examples that are abundant on Earth.",
+            "asset_note": "You are learning many different ways to visualy represent chemical reactions. Be sure to check for consistency across different representations to work towards more scientifically accurate representations to suuport your reasoning about chemical reactions.",
         },
     ],
     23: [
         {
-            "ac": "Energy is released by breaking bonds in reactants",
-            "title": "The Trouble with Chemical Energy: Why Understanding Bond Energies Requires an Interdisciplinary Systems Approach",
-            "type": "Research Article",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671656/",
-            "description": "Addresses the deeply rooted misconception that breaking bonds releases energy, with discussion of instructional strategies.",
-            "asset_note": "Students understand that energy and bonds are connected. Redirect the directionality: breaking requires energy input, while forming releases it. The net sign depends on which is larger.",
+            "title": "Bond Energies",
+            "type": "Reading",
+            "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Chemical_Bonding/Fundamentals_of_Chemical_Bonding/Bond_Energies",
+            "description": "This reading defines the relationship between bonds and chemical energy while providing some worked example problems to test your understanding.",
+            "asset_note": "You understand that energy and bonds are connected. Use this reading to think about the directionality: breaking requires energy input, while forming releases it. The net sign depends on which is larger.",
         },
     ],
     24: [
