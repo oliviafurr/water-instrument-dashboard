@@ -794,7 +794,7 @@ RESOURCES = {
             "description": "This video from the biology Khan Academy series describes what entropy is at the atomic level and compares this definition with some of the metaphors commonly used to describe entropy.",
             "asset_note": "You are learning that entropy and randomness are not necessarily the same thing. Remember to be precise with the language you are using to describe abstract chemical concepts in order to communicate all the science that you are learning.",
         },
-    ]
+    ],
     25: [
         {
             "title": "Spontaneous Reactions and Free Energy",
