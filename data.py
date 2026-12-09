@@ -946,6 +946,200 @@ CORRECT_ANSWERS = {
     31: 4, 32: 2, 33: 3, 34: 3, 35: 4, 36: 3, 37: 1, 38: 1,
 }
 
+# ── Answer choice text shown to students ─────────────────────────────────────
+# Keys: question number -> {choice number: text}. A=1, B=2, C=3, D=4.
+# You only need to add the WRONG choices. The correct choice is filled in
+# automatically from ITEMS[...]["correct_choice"], unless you also list it here
+# (do that if the wording in ITEMS differs from what students saw).
+ANSWER_CHOICES = {
+    1: {
+        1: "D2O contains more electrons than H2O.",
+        2: "D2O takes up more physical space than H2O.",
+        4: "D2O contains more protons than H2O.",
+    },
+    2: {
+        1: "Core and valence electrons are shared in the polar covalent bond.",
+        3: "Core and valence electrons are shared in the nonpolar covalent bond.",
+        4: "Core electrons do not participate, and valence electrons are shared in a nonpolar covalent bond.",
+    },
+    3: {
+        1: "Ionic bonding also shares electrons between the two atoms but more unevenly.",
+        2: "Ionic bonds form molecules by transferring electrons between two atoms.",
+        4: "Ionic bonding occurs between a metal and a nonmetal atom."
+    },
+    4: {
+        1: "H is positively charged, and O is negatively charged.",
+        2: "Oxygen needs to fill its valence shell.",
+        4: "Oxygen is more electronegative and attracts hydrogen’s electron to itself.",
+    },
+    5: {
+        1: "A",
+        3: "C",
+    },
+    6: {
+        1: "There are zero net forces at A, net attractive forces at B, and net repulsive forces at C.",
+        3: "There are net attractive forces at A, zero net forces at B, and net repulsive forces at C",
+        4: "There are net attractive forces at A, net repulsive forces at B, and zero net forces at C.",
+        5: "There are net repulsive forces at A, net zero forces at B, and net attractive forces at C.",
+    },
+    7: {
+        1: "Primarily the lone pairs, since they take up more space than bonds.",
+        2: "Primarily the bonds, since they exist between two atoms.",
+    },
+    8: {
+        1: "a",
+        3: "c",
+        4: "d",
+    },
+    9: {
+        2: "b",
+        3: "c",
+    },
+    10: {
+        1: "All of the electrons (core and valence) will be more localized around the oxygen atom because oxygen has a charge of -2 and hydrogen has a charge of +1.",
+        3: "Core electrons are more localized around their parent atom. Valence electrons are evenly distributed over the molecule because it is a covalently bonded molecule.",
+        4: "Core electrons are more localized around their parent atom. It is not possible to know where the valence electrons are because they are constantly moving.",
+    },
+    11: {
+        1: "Partial charges, not shape, determine the polarity of the molecule.",
+        2: "Partial charges determine the shape and polarity of the molecule.",
+        4: "Polarity and shape determine partial charges of the molecule.",
+    },
+    12: {
+        1: "They are only present between polar molecules.",
+        3: "They only occur between two different types of molecules.",
+        4: "They are the attractions between atoms within a molecule.",
+    },
+    13: {
+        2: "There are hydrogen bonds between 2 and 5.",
+        3: "There are hydrogen bonds between 1 and 2.",
+        4: "There are hydrogen bonds between 3 and 6.",
+    },
+    14: {
+        1: "The polar bonds cause a permanent uneven distribution of electrons that induces permanent dipoles in neighboring molecules.",
+        2: "An instantaneous uneven distribution of electrons attracts to the permanent dipoles in neighboring molecules.",
+        4: "The polar bonds cause a permanent uneven distribution of electrons that attracts to permanent dipoles in neighboring molecules.",
+    },
+    15: {
+        1: "Electron clouds fluctuate so the relatively positive charge and the relatively negative charge cause them to attract to each other.",
+        2: "Both of the electron clouds experience temporary fluctuations at the same time so that they attract to each other.",
+        4: "Electron clouds will initially repel each other and attract to each other once the repulsion is overcome.",
+    },
+    16: {
+        1: "The bubbles contain air.",
+        2: "The bubbles contain oxygen.",
+        3: "The bubbles contain hydrogen.",
+    },
+    17: {
+        1: "H2O molecules gain energy resulting in an increase in temperature, and then a phase change to gas.",
+        2: "H2O molecules gain energy resulting in a phase change to gas, and then temperature increases.",
+    },
+    18: {
+        1: "Liquid water has greater kinetic energy than solid water.",
+        3: "The liquid exists at a higher temperature than the solid.",
+        4: "The liquid is more dependent on atmospheric pressure than the solid.",
+    },
+    19: {
+        1: "The gas phase H2O molecule has less density than the solid H2O molecule.",
+        2: "The gas phase H2O molecule is higher in temperature than the solid H2O molecule.",
+        3: "The gas phase H2O molecule has more space between H and O than the solid H2O molecule.",
+    },
+    20: {
+        2: "The maximum will decrease because the number of molecules decreases as they move at higher speeds.",
+        3: "The area under the curve will increase because the average speed of the molecules is increasing.",
+        4: "The maximum would shift right, and the curve shape will remain the same because kinetic energy is dependent on temperature.",
+    },
+    21: {
+        2: "The energy input in A and B increases kinetic energy to change phases.",
+        3: "The energy input in A and B is required because it takes time to change phases.",
+        4: "The energy input in A and B is required to break bonds in water molecules to change phases.",
+    },
+    22: {
+        2: "b",
+        3: "c",
+        4: "d",
+    },
+    23: {
+        1: "Because the energy released by breaking bonds in reactants is greater than the energy required to form bonds in water.",
+        2: "Because the energy required to break bonds in reactants is greater than the energy required to form bonds in water.",
+        3: "Because the energy released by breaking bonds in reactants is greater than the energy released by forming bonds in water.",
+    },
+    24: {
+        1: "The change in entropy is positive because entropy is determined by random movement of molecules in the system.",
+        2: "The change in entropy is negative because entropy is determined by random movement of molecules in the system.",
+        3: "The change in entropy is positive because entropy is determined by the number of ways to distribute energy in the system.",
+    },
+    25: {
+        1: "It will be spontaneous at all temperatures.",
+        3: "It will be spontaneous at high temperatures.",
+        4: "It will be nonspontaneous at all temperatures.",
+    },
+    26: {
+        1: "a",
+        3: "c",
+    },
+    27: {
+        1: "The reaction will reach equilibrium very quickly.",
+        3: "There will be primarily hydrogen and oxygen at equilibrium.",
+        4: "There will be equivalent amounts of reactants (hydrogen and oxygen) and products (water) at equilibrium.",
+    },
+    28: {
+        1: "Exothermic reactions are faster than endothermic reactions.",
+        2: "Endothermic reactions are faster than exothermic reactions.",
+        3: "The reactions occur at the same rate.",
+    },
+    29: {
+        1: "Enthalpy because exothermic reactions proceed faster than endothermic reactions.",
+        2: "Entropy because more spontaneous reactions proceed faster than less spontaneous reactions.",
+        3: "Gibbs free energy because more favorable reactions proceed faster than less favorable reactions.",
+    },
+    30: {
+        1: "The change in concentration of reactants over time.",
+        2: "The reaction rate is proportional to the concentration of O2.",
+        4: "The stoichiometric ratios of reactants.",
+    },
+    31: {
+        1: "The gases will stay in the separate bulbs because mixing requires heat.",
+        2: "The gases will mix because increasing the movement of gas molecules corresponds to an increase in heat.",
+        3: "The gases will mix to react to form water because this reaction is exothermic.",
+    },
+    32: {
+        1: "The gases will mix causing the volume to increase, so the entropy will increase.",
+        3: "The gases will mix and react to form water, so entropy will increase.",
+        4: "The gases will mix and total pressure will remain constant, so entropy will stay the same.",
+    },
+    33: {
+        1: "There is primarily H2 and O2 present.",
+        2: "There is primarily H2O present.",
+        4: "There are equal concentrations of H2, O2, and H2O.",
+    },
+    34: {
+        1: "A solution with a strong acid cannot have a pH below 1, and with a strong base cannot have pH above 14.",
+        2: "A solution with a strong acid or strong base can change the pH of water by suppressing the auto-ionization of water.",
+        4: "At 25°C, [H3O+] and [OH-] will only equal 1.0 x 10-14 in the presence of a strong acid or base as they dissociate completely.",
+    },
+    35: {
+        1: "Once the reaction is complete, the products will not go back to form the reactants.",
+        2: "Once the reaction is complete, there will be equal amounts of products and reactants.",
+        3: "There will be reactions in both directions, with mostly the products existing at equilibrium.",
+    },
+    36: {
+        1: "The rate of the forward and reverse reaction will stay the same.",
+        2: "The rate of the forward and reverse reactions will both increase by the same magnitude.",
+        4: "The rate of the reverse reaction will increase more than the rate of the forward reaction.",
+    },
+    37: {
+        2: "H2O is a strong base.",
+        3: "H2O is neither acid nor base.",
+        4: "H2O is either acid or base.",
+    },
+    38: {
+        2: "HCl has weaker bonds than H2CO3.",
+        3: "HCl is monoprotic whereas H2CO3 is diprotic.",
+        4: "HCl has fewer valence electrons compared to H2CO3.",
+    },
+}
+
 
 # ── URL helpers (OneDrive share links etc.) ──────────────────────────────────
 def _is_url(s) -> bool:

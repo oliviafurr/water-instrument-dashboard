@@ -16,6 +16,7 @@ import streamlit as st
 import sys
 import os
 from pathlib import Path
+import html
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -25,6 +26,7 @@ from theme import (
     inject_css, page_header, data_banner, sidebar_about,
     CC_COLOR, AC_FADED_COLOR, FLAG_COLOR, TEXT_MUTED, TEXT,
 )
+from data import ANCHORING_CONCEPTS, ITEMS, RESOURCES, CORRECT_ANSWERS, ANSWER_CHOICES, get_data
 
 # A question is flagged as overconfident when average confidence is ABOVE
 # CONF_MID (Likert 1..5) and percent correct is BELOW PCT_MID (0..100).
@@ -243,6 +245,43 @@ def render_item_figures(iid: int) -> None:
         if path.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif"):
             st.image(str(path), width=500)
 
+def _answer_text(iid: int, choice: int, correct: int, item: dict) -> str:
+    """Text of the answer option a student saw (A..D)."""
+    text = ANSWER_CHOICES.get(iid, {}).get(choice)
+    if text is None and choice == correct:
+        text = item.get("correct_choice")
+    return html.escape(text) if text else "<em>(answer choice text not added yet)</em>"
+
+
+def render_answer_choices(iid: int, row, item: dict) -> None:
+    """Show the choice(s) the student selected, plus the correct choice."""
+    counts = row["choice_counts"]
+    correct = CORRECT_ANSWERS[iid]
+    n_choices = 1 + len(item["alternate_conceptions"])
+
+    selected = [c for c in range(1, n_choices + 1) if counts.get(c, 0) > 0]
+    to_show = sorted(set(selected) | {correct})
+
+    blocks = []
+    for choice in to_show:
+        letter = chr(ord("A") + choice - 1)
+        was_selected = choice in selected
+        if choice == correct and was_selected:
+            tag = "Selected &middot; Correct"
+        elif choice == correct:
+            tag = "Correct answer"
+        else:
+            tag = "Selected"
+        blocks.append(
+            f'<div style="margin-bottom:0.5rem;">'
+            f'<span style="font-size:0.78rem; font-weight:600; color:{TEXT_MUTED};">'
+            f'{letter} &middot; {tag}</span>'
+            f'<p style="color:{TEXT}; font-size:0.92rem; line-height:1.5; margin:0.15rem 0 0 0;">'
+            f'{_answer_text(iid, choice, correct, item)}</p>'
+            f'</div>'
+        )
+    st.markdown("".join(blocks), unsafe_allow_html=True)
+
 def render_full_detail(iid: int, row, item: dict, got_wrong: bool) -> None:
     """Full item detail: question text, the selected response(s) plus the
     correct one if needed, and (when an incorrect response was selected)
@@ -253,6 +292,7 @@ def render_full_detail(iid: int, row, item: dict, got_wrong: bool) -> None:
         unsafe_allow_html=True,
     )
     render_item_figures(iid)
+    render_answer_choices(iid, row, item)
     
     st.markdown(
         _response_blocks_html(iid, row, item, TEXT, "0.88rem", "0.5rem"),
