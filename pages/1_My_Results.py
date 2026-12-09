@@ -252,7 +252,8 @@ def render_full_detail(iid: int, row, item: dict, got_wrong: bool) -> None:
         f'margin:0 0 0.9rem 0; line-height:1.5;">{item["text"]}</p>',
         unsafe_allow_html=True,
     )
- render_item_figures(iid)
+    render_item_figures(iid)
+    
     st.markdown(
         _response_blocks_html(iid, row, item, TEXT, "0.88rem", "0.5rem"),
         unsafe_allow_html=True,
