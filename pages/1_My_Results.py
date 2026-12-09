@@ -15,6 +15,7 @@ consumes it once to filter the AC multiselect down to that concept.
 import streamlit as st
 import sys
 import os
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -232,6 +233,15 @@ def render_inline_summary(iid: int, row, item: dict) -> None:
         unsafe_allow_html=True,
     )
 
+FIGURE_DIR = Path(__file__).resolve().parent.parent / "figures"
+
+
+def render_item_figures(iid: int) -> None:
+    """Show any figure files saved for this question (item_12.png, item_12_a.png, ...)."""
+    paths = sorted(FIGURE_DIR.glob(f"item_{iid}.*")) + sorted(FIGURE_DIR.glob(f"item_{iid}_*.*"))
+    for path in paths:
+        if path.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif"):
+            st.image(str(path), width=500)
 
 def render_full_detail(iid: int, row, item: dict, got_wrong: bool) -> None:
     """Full item detail: question text, the selected response(s) plus the
@@ -242,7 +252,7 @@ def render_full_detail(iid: int, row, item: dict, got_wrong: bool) -> None:
         f'margin:0 0 0.9rem 0; line-height:1.5;">{item["text"]}</p>',
         unsafe_allow_html=True,
     )
-
+ render_item_figures(iid)
     st.markdown(
         _response_blocks_html(iid, row, item, TEXT, "0.88rem", "0.5rem"),
         unsafe_allow_html=True,
