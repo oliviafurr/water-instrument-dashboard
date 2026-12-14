@@ -39,7 +39,7 @@ st.markdown(
             <strong style="color:{FLAG_COLOR};">overconfident</strong>
             (high confidence and a wrong answer) are good places to focus your learning because there is a misalignment between your confidence and actual performance.
             Areas where you are
-            <strong style="color:{AC_COLOR};">underconfident</strong> in correct answers
+            <strong style="color:{UNDERCONFIDENT_COLOR};">underconfident</strong> in correct answers
             may benefit from explicit reinforcement of what you already know.
         </p>
     </div>
