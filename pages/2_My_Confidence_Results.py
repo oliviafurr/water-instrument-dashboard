@@ -167,8 +167,8 @@ st.markdown(
     <div class="legend-row">
         <span><span class="legend-dot" style="background:{CC_COLOR};"></span> Calibrated high </span>
         <span><span class="legend-dot" style="background:{FLAG_COLOR};"></span> Overconfident</span>
-        <span><span class="legend-dot" style="background:{AC_COLOR};"></span> Underconfident</span>
-        <span><span class="legend-dot" style="background:{AC_FADED_COLOR};"></span> Calibrated low </span>
+        <span><span class="legend-dot" style="background:{UNDERCONFIDENT_COLOR};"></span> Underconfident</span>
+        <span><span class="legend-dot" style="background:{CALIBRATED_LOW_COLOR};"></span> Calibrated low </span>
     </div>
     """,
     unsafe_allow_html=True,
@@ -193,8 +193,8 @@ def get_quadrant_color(conf, pct):
     if high_conf and not high_pct:
         return FLAG_COLOR
     if not high_conf and high_pct:
-        return AC_COLOR
-    return AC_FADED_COLOR
+        return UNDERCONFIDENT_COLOR
+    return CALIBRATED_LOW_COLOR
 
 
 colors = [get_quadrant_color(c, p) for c, p in zip(avg_confidence, pct_correct)]

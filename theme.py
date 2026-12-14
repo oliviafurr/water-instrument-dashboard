@@ -19,10 +19,12 @@ TEXT_MUTED = "#8A93A6"
 TEXT_DIM = "#5A6276"
 
 # Data semantics
-CC_COLOR = "#3DDC97"        # correct conception (bright green for dark canvas)
-AC_COLOR = "#4DA8FF"        # prominent alternate conception (blue)
-AC_FADED_COLOR = "#4A5060"  # non-prominent ACs (gray)
-FLAG_COLOR = "#FF6B6B"      # flag for follow-up
+CC_COLOR = "#3DDC97"                                  # correct conception (bright green for dark canvas)
+AC_COLOR = "#4DA8FF"                                  # prominent alternate conception (blue)
+AC_FADED_COLOR = "#4A5060"                            # non-prominent ACs (gray)
+FLAG_COLOR = "#FF6B6B"                                # flag for follow-up (red)
+CALIBRATED_LOW_COLOR = "#FDDD5C"                      # calibrated low on calibration scatter (yellow)
+UNDERCONFIDENT_COLOR = "#C8A2C8"                      # underconfident on calibration scatter (purple)
 
 # Soft fills (10% accents, used for callouts)
 CC_SOFT = "rgba(61, 220, 151, 0.12)"
