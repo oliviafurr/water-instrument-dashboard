@@ -291,7 +291,7 @@ st.caption(
 )
 
 gap_colors = [
-    FLAG_COLOR if g > 0.3 else (WARN_COLOR if g > 0 else AC_COLOR)
+    FLAG_COLOR if g > 0.3 else (WARN_COLOR if g > 0 else UNDERCONFIDENT_COLOR)
     for g in calibration_gap
 ]
 
