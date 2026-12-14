@@ -223,7 +223,7 @@ fig_scatter.add_trace(go.Scatter(
 
 # Quadrant labels positioned at each quadrant's center.
 fig_scatter.add_annotation(x=2.0, y=75, text="Underconfident", showarrow=False,
-                           font=dict(size=11, color=AC_COLOR), opacity=0.8)
+                           font=dict(size=11, color=UNDERCONFIDENT_COLOR), opacity=0.8)
 fig_scatter.add_annotation(x=4.0, y=75, text="Calibrated High", showarrow=False,
                            font=dict(size=11, color=CC_COLOR), opacity=0.8)
 fig_scatter.add_annotation(x=4.0, y=25, text="Overconfident", showarrow=False,
@@ -271,7 +271,7 @@ else:
 
 if underconfident:
     underconf_phrase = (
-        f" You are <strong style='color:{AC_COLOR};'>underconfident</strong> in "
+        f" You are <strong style='color:{UNDERCONFIDENT_COLOR};'>underconfident</strong> in "
         f"{', '.join(underconfident)}, where reinforcing what you already know may pay off."
     )
 else:
