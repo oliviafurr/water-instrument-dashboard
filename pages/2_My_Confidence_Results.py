@@ -15,7 +15,7 @@ import auth
 from data import ANCHORING_CONCEPTS, get_data
 from theme import (
     inject_css, page_header, sidebar_about, apply_plotly_theme,
-    CC_COLOR, AC_COLOR, FLAG_COLOR, AC_FADED_COLOR, TEXT, TEXT_MUTED, BORDER, SURFACE,
+    CC_COLOR, AC_COLOR, FLAG_COLOR, AC_FADED_COLOR, TEXT, TEXT_MUTED, BORDER, SURFACE, UNDERCONFIDENT_COLOR, CALIBRATED_LOW_COLOR
 )
 
 # Local accent for "warning" color (overconfident); kept here so theme.py stays focused.
