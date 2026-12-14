@@ -105,7 +105,7 @@ ITEMS = {
             "Electron transfer can explain how ions form, but ionic bonding involves the electrostatic attractions between oppositely charged ions. How is the formation of ions different from the interactions that hold an ionic compound together?",
             "Ionic bonding involves the electrostatic attractions between oppositely charged ions.  This choice reflects the commonly seen trend that ionic bonding occurs between a metal and a nonmetal. Consider the underlying chemistry that may be contributing to this trend.",
         ],
-        "vocab_note": "It is rather common to confuse 'transfer' with 'sharing'. Distinguishing ionic vs. covalent at the electron level is key.",
+        "vocab_note": "It is common to confuse 'transfer' with 'sharing'. Distinguishing ionic vs. covalent at the electron level is key.",
     },
     4: {
         "text": "What causes the attraction in a bond between H and O in a single water molecule?",
@@ -148,7 +148,7 @@ ITEMS = {
             "While this choice correctly identifies that lone pairs play a role in determining the molecular shape of water, it is missing the role of the bonds. Consider how the bonds and lone pairs in a water molecule each contribute to its bent molecular shape.",
             "While this choice correctly identifies that bonds play a role in determining the molecular shape of water, it is missing the role of lone pairs. Consider how the bonds and lone pairs in a water molecule each contribute to its bent molecular shape.",
         ],
-        "vocab_note": "Students using VSEPR rules sometimes over-index on lone pairs as 'dominant.'",
+        "vocab_note": None,
     },
     8: {
         "text": "Which bonding model most accurately explains the shape of H₂O?",
@@ -159,7 +159,7 @@ ITEMS = {
             "This choice reflects the idea that the shape of water is best explained by a fully unhybridized bonding model. Recall that many molecules have hybridized orbitals. What orbital hybridization does a water molecule exhibit?",
             "This choice reflects the idea that the shape of water is best explained by a fully unhybridized bonding model. Additionally, it reflects an inaccurate bonding structure of water. Consider the role that orbital hybridization plays in molecular structure. What orbital hybridization does a water molecule exhibit?",
         ],
-        "vocab_note": "Instructors who de-emphasize hybridization in GC (saving it for organic) may see high rates of the 'molecular geometry' alternate conception. This is pedagogically intentional for some courses.",
+        "vocab_note": None,
     },
     9: {
         "text": "Which representation best depicts a water molecule's electron density distribution (high electron density shaded in red)?",
@@ -180,7 +180,7 @@ ITEMS = {
             "This choice makes a distinction between core and valence electrons. While there are distinct differences between the roles of core and valence electrons, these differences do not contribute to the distribution of electron density in a molecule. Consider what electronegativity means on the molecular scale and how this influences electron density.",
             "This choice is likely reflective of the Heisenberg uncertainty principal. This principle states that it is impossible to simultaneously know both the exact position and momentum of an electron, however, we can determine areas of electron density in a molecule based on atomic characteristics. Specifically consider the role electronegativity may play.",
         ],
-        "vocab_note": "Distinguishing 'charge' from 'electronegativity' is critical; students often conflate these.",
+        "vocab_note": "Distinguishing 'charge' from 'electronegativity' is critical; consider the key differences between them.",
     },
     11: {
         "text": "What is the relationship between the partial charges, shape, and the polarity of H₂O?",
@@ -202,7 +202,7 @@ ITEMS = {
             "This choice reflects the idea that only occur between different kinds of molecules. Consider the fact that IMFs are present in pure water. What characteristics of water molecules may contribute to the occurrence of these IMFs?",
             "Intermolecular forces are between molecules while intramolecular forces between atoms within a single molecule. The slight difference in these words is important to recognize.",
         ],
-        "vocab_note": "Students often frame IMFs as exclusively between 'different' molecules and may forget self-interactions (e.g., water-water hydrogen bonding).",
+        "vocab_note": None,
     },
     13: {
         "text": "Identify which atoms are involved in intermolecular forces with the two water molecules and describe their interaction.",
@@ -213,7 +213,7 @@ ITEMS = {
             "Recall that, despite the name, hydrogen bonding is an intermolecular force, meaning that it involves more than one atom. Hydrogen bonding will occur between the H of one water molecule and the O of another.",
             "While this choice recognizes that hydrogen bonding is intermolecular and requires a hydrogen atom, consider, based on electrophilicity, what intermolecular atom H would be attracted to.",
         ],
-        "vocab_note": "Numbering ambiguity in diagrams can contribute to errors here; clarity in atom labeling helps.",
+        "vocab_note": None,
     },
     14: {
         "text": "How do London Dispersion Forces occur in water?",
@@ -246,7 +246,7 @@ ITEMS = {
             "Recall that boiling is a physical change and not a chemical change. This means that no bonds are broken when a substance boils. What types of forces are being overcome during boiling?",
             "Recall that boiling is a physical change and not a chemical change. This means that no bonds are broken when a substance boils. What types of forces are being overcome during boiling?",
         ],
-        "vocab_note": "This item probes a well-documented alternate conception. The word 'boiling' triggers the idea of decomposition for many students.",
+        "vocab_note": None,
     },
     17: {
         "text": "Which of the following best describes the phase change of water boiling at 100°C?",
@@ -256,7 +256,7 @@ ITEMS = {
             "This choice recognizes that temperature will continue to rise before the boiling point. However, at the boiling point, temperature will remain constant during the phase change. Think about what the energy input is contributing to during the phase change.",
             "This choice recognizes that after phase change, temperature will continue to increase. However, at boiling point, temperature will remain constant during the phase change. Think about what the energy input is contributing to during the phase change.",
         ],
-        "vocab_note": "Heating curve diagrams are frequently used in chemistry. Although the line plateas at certain times in the heating curve, this does not mean that nothing is happening.",
+        "vocab_note": None,
     },
     18: {
         "text": "Which molecular-level properties can explain why less energy is required to melt H₂O(s) than vaporize H₂O(l)?",
@@ -289,7 +289,7 @@ ITEMS = {
             "Increasing temperature does not change the area under the curve. Instead, increasing temperature results in a larger variance in molecular speed. How would the shape of the curve change to reflect this without altering the mathematical area under the curve?",
             "This choice recognizes that the maximum of the curve would shift right, however, the temperature increase will also result in a larger variance in molecular speed. What changes would that cause to the shape of the distribution curve?",
         ],
-        "vocab_note": "Students often focus on the shift of the peak without recognizing the broadening of the curve.",
+        "vocab_note": None,
     },
     21: {
         "text": "Why is energy input required for phase changes A and B on a heating curve for water?",
@@ -300,7 +300,7 @@ ITEMS = {
             "While phase change inherently takes time, phase changes are not time dependent. Consider what the required energy input could be used to overcome.",
             "Recall that phase change is a physical change rather than a chemical change, so nothing will change about the bonds as a result of phase change. Consider what forces must be overcome for a phase change to occur.",
         ],
-        "vocab_note": "Students frequently confuse breaking IMFs with breaking intramolecular bonds. Vocabulary around 'bonds' is ambiguous in common usage.",
+        "vocab_note": None,
     },
     22: {
         "text": "Select the diagram that best describes the formation of water from its constituent elements.",
@@ -311,7 +311,7 @@ ITEMS = {
             "Recall that hydrogen and oxygen each exist naturally as diatomic molecules. Additionally, take note that OH is a negatively charged species. Consider what ratio of reactants would be needed to form water from diatomic elemental oxygen and hydrogen molecules.",
             "This choice recognizes that hydrogen exists naturally as a diatomic element. Recall that this is true for oxygen as well. Consider what ratio of reactants would be needed to form water from diatomic elemental oxygen and hydrogen molecules.",
         ],
-        "vocab_note": "Remember that elemental O and H exist as diatomic molecules.",
+        "vocab_note": "Remember that elemental oxygen and hydrogen exist as diatomic molecules.",
     },
     23: {
         "text": "Why does the formation of water release energy?",
@@ -322,7 +322,7 @@ ITEMS = {
             "This choice recognizes that energy is required to break bonds, however, energy is actually released when bonds form. Think about characteristics of bonds and molecules that support this being true.",
             "This choice recognizes that energy is released when bonds form, however, energy is actually required to break bonds. Think about characteristics of bonds and molecules that support this being true.",
         ],
-        "vocab_note": "The directionality of energy in bond breaking vs. forming is a foundational and persistent alternate conception.",
+        "vocab_note": None,
     },
     24: {
         "text": "Which option best describes the entropy change of the reaction shown?",
@@ -333,7 +333,7 @@ ITEMS = {
             "This choice identifies that the change in entropy is negative, however, this is not due to randomness. There are fewer ways to distribute energy in the products than in the reactants.",
             "This choice recognizes that entropy is determined by the number of ways to distribute energy. However, because there are fewer ways to distribute energy in the products than in the reactants, the change in entropy would be negative.",
         ],
-        "vocab_note": "Instructors who introduce entropy as 'disorder' or 'randomness' may see elevated alternate conceptions here. The microstate/energy distribution framing aligns better with the correct answer.",
+        "vocab_note": None,
     },
     25: {
         "text": "Given that the reaction below is exothermic, and the change in entropy is negative, which best describes the spontaneity of the reaction?",
@@ -344,7 +344,7 @@ ITEMS = {
             "While this choice identifies that an exothermic reaction with negative entropy will be spontaneous, this is only true at low temperatures. What value(s) would need to change for the reaction to be spontaneous at high temperature?",
             "When entropy is negative and a reaction is exothermic, the reaction will be spontaneous at all temperatures. What value(s) would need to change for the reaction to be nonspontaneous?",
         ],
-        "vocab_note": "Students may know the Gibbs equation but struggle to apply it to sign analysis across temperature ranges.",
+        "vocab_note": None,
     },
     26: {
         "text": "Select the free energy curve that best describes the formation of water: 2H₂(g) + O₂(g) ⇌ 2H₂O(l), Keq = 2.4 × 10⁴⁷ @ 500 K",
@@ -365,7 +365,7 @@ ITEMS = {
             "This choice recognizes that the given value of Keq is large, however, this would correspond to primarily products at equilibrium. Think about the mathematical relationship that Keq represents.",
             "At equilibrium, the rates of forward and reverse reactions are equal, however this does not mean that the amounts of products and reactants are equivalent at equilibrium. Think about the mathematical relationship that Keq represents.",
         ],
-        "vocab_note": "Students often confuse the magnitude of Keq with the rate of reaching equilibrium.",
+        "vocab_note": None,
     },
     28: {
         "text": "Which best describes the rate of an exothermic and endothermic reaction occurring at the same temperature?",
@@ -376,7 +376,7 @@ ITEMS = {
             "Recall that thermodynamic quantities and kinetic quantities give us different information about a reaction. What kinetic information would be needed to determine the rates of each of these reactions?",
             "Recall that thermodynamic quantities and kinetic quantities give us different information about a reaction. What kinetic information would be needed to determine the rates of each of these reactions?",
         ],
-        "vocab_note": "The conflation of thermodynamics with kinetics is a foundational and widespread alternate conception.",
+        "vocab_note": None,
     },
     29: {
         "text": "Which of the following is directly related to the reaction rate and why? 2H₂(g) + O₂(g) ⇌ 2H₂O(l)",
@@ -387,7 +387,7 @@ ITEMS = {
             "Entropy is a thermodynamic property. Recall that thermodynamic quantities and kinetic quantities give us different information about a reaction. What information could entropy give us about this reaction?",
             "Gibbs free energy is a thermodynamic property. Recall that thermodynamic quantities and kinetic quantities give us different information about a reaction. What information could Gibbs free energy give us about the reaction?",
         ],
-        "vocab_note": "This item directly probes the thermo-kinetics conflation; all three alternate conceptions are common.",
+        "vocab_note": None,
     },
     30: {
         "text": "The reaction 2H₂(g) + O₂(g) → 2H₂O(l) is a 2nd order reaction with respect to O₂(g). What does the reaction order tell you?",
@@ -409,7 +409,7 @@ ITEMS = {
             "The first law of thermodynamics explains how the internal energy of a system changes in response to heat or work. Why is that not helpful in determining what will happen when the valve is opened?",
             "The first law of thermodynamics explains how the internal energy of a system changes in response to heat or work. Why is that not helpful in determining what will happen when the valve is opened?",
         ],
-        "vocab_note": "Students may try to apply ΔH or ΔG reasoning rather than recognizing the limits of the first law.",
+        "vocab_note": None,
     },
     32: {
         "text": "How is the mixing of H₂(g) and O₂(g) related to the 2nd law of thermodynamics?",
@@ -420,7 +420,7 @@ ITEMS = {
             "This choice recognizes that entropy will increase once the valve is opened, however this is not because of the formation of water. The increase in entropy is because of the increase in the number of ways to distribute energy when the gases mix. What information would be needed to determine if water will form?",
             "Once the valve is opened and the gases mix, the entropy of the system will increase. This is not due to pressure, but rather due to an increase in the number of ways to distribute energy. What would cause the entropy to decrease?",
         ],
-        "vocab_note": "Volume and entropy are often equated by students; distinguishing microstates from volume is important.",
+        "vocab_note": None,
     },
     33: {
         "text": "When the reaction quotient (Q) is equivalent to the equilibrium constant (Keq) for: 2H₂(g) + O₂(g) ⇌ 2H₂O(l), what conclusions can you draw?",
@@ -453,7 +453,7 @@ ITEMS = {
             "For equilibrium reactions, reactions occur in both directions at equilibrium. Think about what the value of Keq can tell us about the relative amounts of reactants and products at equilibrium.",
             "This choice recognizes that at equilibrium, reactions occur in both directions, however the small Keq means that there will be mostly reactants at equilibrium. Consider the mathematical relationship that Keq is describing. Which reaction direction is favored when Keq is small?",
         ],
-        "vocab_note": "Students often misinterpret small Keq as meaning mostly products; the magnitude-direction relationship needs explicit attention.",
+        "vocab_note": None,
     },
     36: {
         "text": "If you were to heat the HF(aq) + H₂O reaction (ΔH = 102 kJ/mol, Keq = 6.6 × 10⁻⁴), how would you expect the system to respond?",
