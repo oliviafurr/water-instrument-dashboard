@@ -402,12 +402,12 @@ else:
     ]
 
 fig_dist = go.Figure()
-    for level in range(1, 6):
-        pcts, counts = [], []
-    for _, c in groups:
-        total = sum(c.values())
-        pcts.append(c[level] / total * 100 if total else 0)
-        counts.append(c[level])
+for level in range(1, 6):
+    pcts, counts = [], []
+for _, c in groups:
+    total = sum(c.values())
+    pcts.append(c[level] / total * 100 if total else 0)
+    counts.append(c[level])
 fig_dist.add_trace(go.Bar(
     name=str(level),
     y=[label for label, _ in groups],
