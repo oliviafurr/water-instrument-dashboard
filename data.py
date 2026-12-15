@@ -1350,6 +1350,17 @@ def load_real_data(filepath_or_url):
             conf_vals = raw[conf_col].dropna()
             if len(conf_vals) > 0:
                 conf_mean = round(conf_vals.mean(), 2)
+                # Confidence ratings (1..5) split by whether the response was correct.
+        
+        conf_correct_counts = {k: 0 for k in range(1, 6)}
+        conf_incorrect_counts = {k: 0 for k in range(1, 6)}
+        if conf_col in raw.columns:
+            both = raw[[col, conf_col]].dropna()
+            right = both[both[col] == correct_choice][conf_col]
+            wrong = both[both[col] != correct_choice][conf_col]
+            for k in range(1, 6):
+                conf_correct_counts[k] = int((right == k).sum())
+                conf_incorrect_counts[k] = int((wrong == k).sum())
 
         row = {
             "item_id": item_id,
@@ -1361,6 +1372,8 @@ def load_real_data(filepath_or_url):
             "choice_counts": choice_counts,
             "prominent_choice": prominent_choice,
             "prominent_choices": prominent_choices,
+            "conf_correct_counts": conf_correct_counts,
+            "conf_incorrect_counts": conf_incorrect_counts,
         }
         for i, p in enumerate(ac_pcts_sorted):
             row[f"ac{i+1}_pct"] = p
