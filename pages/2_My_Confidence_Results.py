@@ -371,7 +371,7 @@ if "conf_correct_counts" not in df.columns:
 else:
     selected_dist_ac = st.selectbox(
         "Choose an Anchoring Concept",
-        list(ANCHORING_CONCEPTS.keys()),
+        list(ANCHORING_CONCEPTS.keys(), TIME_POINTS.keys),
         key="conf_dist_ac",
     )
     dist_rows = df[df["item_id"].isin(ANCHORING_CONCEPTS[selected_dist_ac]["items"])]
