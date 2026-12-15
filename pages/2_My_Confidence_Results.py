@@ -401,7 +401,7 @@ else:
             ("Incorrect responses", incorrect_counts),
     ]
 
-    fig_dist = go.Figure()
+fig_dist = go.Figure()
     for level in range(1, 6):
         pcts, counts = [], []
         for _, c in groups:
