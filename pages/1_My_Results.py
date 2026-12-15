@@ -39,7 +39,7 @@ inject_css()
 
 page_header(
     "My Results",
-        f'Response distributions for every question, with expandable details and tailored resources. Vocabulary notes and tailored learning resources are available in the full detail dropdown for any question where you selected an incorrect response. Questions where you were overconfident are flagged (<span style="color:{FLAG_COLOR};">▲</span>), meaning that your reported confidence was high yet you selected an incorrect response.',
+        f'Response distributions for every question, with expandable details and tailored resources. Vocabulary notes and tailored learning resources are available in the full detail dropdown for any question where you selected an incorrect response. Questions where you were <span style="color:{FLAG_COLOR};">overconfident</span> are flagged (<span style="color:{FLAG_COLOR};">▲</span>), meaning that your reported confidence was high yet you selected an incorrect response.',
 )
 
 df, is_real = get_data()
