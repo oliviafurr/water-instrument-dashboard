@@ -67,7 +67,7 @@ ANCHORING_CONCEPTS = {
 TIME_POINTS = {
     "Assessment Time Point 1": ["AC1: Atoms", "AC2: Bonding", "AC3: Structure & Function", "AC5: Reactions"],
     "Assessment Time Point 2": ["AC4: Intermolecular Forces"],
-    "Assessment Time Point 3": ["AC6: Energy and Thermodynamics", "AC7: Kinetics"],
+    "Assessment Time Point 3": ["AC6: Energy & Thermodynamics", "AC7: Kinetics"],
     "Assessment Time Point 4": ["AC8: Equilibrium"],
 }
 

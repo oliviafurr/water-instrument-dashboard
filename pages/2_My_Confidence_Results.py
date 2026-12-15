@@ -8,6 +8,7 @@ import plotly.graph_objects as go
 import numpy as np
 import sys
 import os
+from data import ANCHORING_CONCEPTS, TIME_POINTS, get_data
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -369,12 +370,30 @@ st.markdown("### Confidence in correct vs. incorrect responses")
 if "conf_correct_counts" not in df.columns:
     st.info("Confidence breakdowns are not available for demo data.")
 else:
-    selected_dist_ac = st.selectbox(
-        "Choose an Anchoring Concept",
-        list(ANCHORING_CONCEPTS.keys(), TIME_POINTS.keys),
-        key="conf_dist_ac",
+        view_mode = st.radio(
+        "View by",
+        ["Anchoring Concept", "Assessment Time Point"],
+        horizontal=True,
+        key="conf_dist_mode",
     )
-    dist_rows = df[df["item_id"].isin(ANCHORING_CONCEPTS[selected_dist_ac]["items"])]
+    if view_mode == "Anchoring Concept":
+        selected_label = st.selectbox(
+            "Choose an Anchoring Concept",
+            list(ANCHORING_CONCEPTS.keys()),
+            key="conf_dist_ac",
+        )
+        dist_acs = [selected_label]
+    else:
+        selected_label = st.selectbox(
+            "Choose an Assessment Time Point",
+            list(TIME_POINTS.keys()),
+            key="conf_dist_tp",
+        )
+        dist_acs = [n for n in TIME_POINTS[selected_label] if n in ANCHORING_CONCEPTS]
+        st.caption("Includes: " + ", ".join(dist_acs))
+
+    dist_items = [i for n in dist_acs for i in ANCHORING_CONCEPTS[n]["items"]]
+    dist_rows = df[df["item_id"].isin(dist_items)]
     correct_counts = _sum_counts(dist_rows["conf_correct_counts"])
     incorrect_counts = _sum_counts(dist_rows["conf_incorrect_counts"])
     groups = [
@@ -447,7 +466,7 @@ else:
     n_incorrect = sum(incorrect_counts.values())
     st.caption(
         f"Based on {n_correct} correct and {n_incorrect} incorrect "
-        f"response{'s' if n_incorrect != 1 else ''} in this Anchoring Concept."
+        f"response{'s' if n_incorrect != 1 else ''} in this selection."
     )
 
 st.markdown(
