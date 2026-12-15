@@ -402,24 +402,24 @@ else:
     ]
 
 fig_dist = go.Figure()
-    for level in range(1, 6):
+        for level in range(1, 6):
         pcts, counts = [], []
         for _, c in groups:
             total = sum(c.values())
             pcts.append(c[level] / total * 100 if total else 0)
             counts.append(c[level])
-        fig_dist.add_trace(go.Bar(
-            name=str(level),
-            y=[label for label, _ in groups],
-            x=pcts,
-            orientation="h",
-            marker_color=CONF_SHADES[level - 1],
-            text=[f"{p:.0f}%" if p >= 5 else "" for p in pcts],
-            textposition="inside",
-            insidetextanchor="middle",
-            textfont=dict(color=CONF_LABEL_COLORS[level - 1]),
-            customdata=counts,
-            hovertemplate=(
+fig_dist.add_trace(go.Bar(
+    name=str(level),
+    y=[label for label, _ in groups],
+    x=pcts,
+    orientation="h",
+    marker_color=CONF_SHADES[level - 1],
+    text=[f"{p:.0f}%" if p >= 5 else "" for p in pcts],
+    textposition="inside",
+    insidetextanchor="middle",
+    textfont=dict(color=CONF_LABEL_COLORS[level - 1]),
+    customdata=counts,
+    hovertemplate=(
                 f"<b>%{{y}}</b><br>Confidence {level}: %{{x:.0f}}% "
                 f"(%{{customdata}} responses)<extra></extra>"
             ),
