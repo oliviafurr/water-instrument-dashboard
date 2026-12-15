@@ -425,13 +425,13 @@ fig_dist.add_trace(go.Bar(
             ),
         ))
 
-    # Say so when a row has no responses (for example, no incorrect answers).
-    for label, c in groups:
-        if sum(c.values()) == 0:
-            fig_dist.add_annotation(
-                x=50, y=label, showarrow=False,
-                text=f"No {label.lower()} in this concept",
-                font=dict(color=TEXT_MUTED, size=12),
+# Say so when a row has no responses (for example, no incorrect answers).
+for label, c in groups:
+    if sum(c.values()) == 0:
+        fig_dist.add_annotation(
+            x=50, y=label, showarrow=False,
+            text=f"No {label.lower()} in this concept",
+            font=dict(color=TEXT_MUTED, size=12),
             )
 
     apply_plotly_theme(fig_dist)
