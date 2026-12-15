@@ -376,14 +376,14 @@ else:
         horizontal=True,
         key="conf_dist_mode",
     )
-    if view_mode == "Anchoring Concept":
+if view_mode == "Anchoring Concept":
         selected_label = st.selectbox(
             "Choose an Anchoring Concept",
             list(ANCHORING_CONCEPTS.keys()),
             key="conf_dist_ac",
         )
         dist_acs = [selected_label]
-    else:
+else:
         selected_label = st.selectbox(
             "Choose an Assessment Time Point",
             list(TIME_POINTS.keys()),
