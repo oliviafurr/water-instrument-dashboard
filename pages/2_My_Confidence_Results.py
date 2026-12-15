@@ -392,13 +392,13 @@ else:
         dist_acs = [n for n in TIME_POINTS[selected_label] if n in ANCHORING_CONCEPTS]
         st.caption("Includes: " + ", ".join(dist_acs))
 
-    dist_items = [i for n in dist_acs for i in ANCHORING_CONCEPTS[n]["items"]]
-    dist_rows = df[df["item_id"].isin(dist_items)]
-    correct_counts = _sum_counts(dist_rows["conf_correct_counts"])
-    incorrect_counts = _sum_counts(dist_rows["conf_incorrect_counts"])
-    groups = [
-        ("Correct responses", correct_counts),
-        ("Incorrect responses", incorrect_counts),
+        dist_items = [i for n in dist_acs for i in ANCHORING_CONCEPTS[n]["items"]]
+        dist_rows = df[df["item_id"].isin(dist_items)]
+        correct_counts = _sum_counts(dist_rows["conf_correct_counts"])
+        incorrect_counts = _sum_counts(dist_rows["conf_incorrect_counts"])
+        groups = [
+            ("Correct responses", correct_counts),
+            ("Incorrect responses", incorrect_counts),
     ]
 
     fig_dist = go.Figure()
