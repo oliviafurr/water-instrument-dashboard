@@ -369,72 +369,104 @@ st.markdown("### Confidence in correct vs. incorrect responses")
 
 if "conf_correct_counts" not in df.columns:
     st.info("Confidence breakdowns are not available for demo data.")
+
 else:
-        view_mode = st.radio(
+    view_mode = st.radio(
         "View by",
         ["Anchoring Concept", "Assessment Time Point"],
         horizontal=True,
         key="conf_dist_mode",
     )
-if view_mode == "Anchoring Concept":
+
+    if view_mode == "Anchoring Concept":
         selected_label = st.selectbox(
             "Choose an Anchoring Concept",
             list(ANCHORING_CONCEPTS.keys()),
             key="conf_dist_ac",
         )
         dist_acs = [selected_label]
-else:
+
+    else:
         selected_label = st.selectbox(
             "Choose an Assessment Time Point",
             list(TIME_POINTS.keys()),
             key="conf_dist_tp",
         )
-        dist_acs = [n for n in TIME_POINTS[selected_label] if n in ANCHORING_CONCEPTS]
+        dist_acs = [
+            n for n in TIME_POINTS[selected_label]
+            if n in ANCHORING_CONCEPTS
+        ]
         st.caption("Includes: " + ", ".join(dist_acs))
 
-        dist_items = [i for n in dist_acs for i in ANCHORING_CONCEPTS[n]["items"]]
-        dist_rows = df[df["item_id"].isin(dist_items)]
-        correct_counts = _sum_counts(dist_rows["conf_correct_counts"])
-        incorrect_counts = _sum_counts(dist_rows["conf_incorrect_counts"])
-        groups = [
-            ("Correct responses", correct_counts),
-            ("Incorrect responses", incorrect_counts),
+    # Build the response counts for the selected concept(s).
+    dist_items = [
+        i
+        for n in dist_acs
+        for i in ANCHORING_CONCEPTS[n]["items"]
     ]
 
-fig_dist = go.Figure()
-for level in range(1, 6):
-    pcts, counts = [], []
-    for _, c in groups:
-        total = sum(c.values())
-        pcts.append(c[level] / total * 100 if total else 0)
-        counts.append(c[level])
-    fig_dist.add_trace(go.Bar(
-        name=str(level),
-        y=[label for label, _ in groups],
-        x=pcts,
-        orientation="h",
-        marker_color=CONF_SHADES[level - 1],
-        text=[f"{p:.0f}%" if p >= 5 else "" for p in pcts],
-        textposition="inside",
-        insidetextanchor="middle",
-        textfont=dict(color=CONF_LABEL_COLORS[level - 1]),
-        customdata=counts,
-        hovertemplate=(
-                f"<b>%{{y}}</b><br>Confidence {level}: %{{x:.0f}}% "
+    dist_rows = df[df["item_id"].isin(dist_items)]
+
+    correct_counts = _sum_counts(
+        dist_rows["conf_correct_counts"]
+    )
+    incorrect_counts = _sum_counts(
+        dist_rows["conf_incorrect_counts"]
+    )
+
+    # Define groups OUTSIDE the conditional branches.
+    groups = [
+        ("Correct responses", correct_counts),
+        ("Incorrect responses", incorrect_counts),
+    ]
+
+    # Build chart.
+    fig_dist = go.Figure()
+
+    for level in range(1, 6):
+        pcts, counts = [], []
+
+        for _, c in groups:
+            total = sum(c.values())
+            pcts.append(
+                c[level] / total * 100 if total else 0
+            )
+            counts.append(c[level])
+
+        fig_dist.add_trace(go.Bar(
+            name=str(level),
+            y=[label for label, _ in groups],
+            x=pcts,
+            orientation="h",
+            marker_color=CONF_SHADES[level - 1],
+            text=[
+                f"{p:.0f}%" if p >= 5 else ""
+                for p in pcts
+            ],
+            textposition="inside",
+            insidetextanchor="middle",
+            textfont=dict(color=CONF_LABEL_COLORS[level - 1]),
+            customdata=counts,
+            hovertemplate=(
+                f"<b>%{{y}}</b><br>"
+                f"Confidence {level}: %{{x:.0f}}% "
                 f"(%{{customdata}} responses)<extra></extra>"
             ),
         ))
 
-# Say so when a row has no responses (for example, no incorrect answers).
-for label, c in groups:
-    if sum(c.values()) == 0:
-        fig_dist.add_annotation(
-            x=50, y=label, showarrow=False,
-            text=f"No {label.lower()} in this concept",
-            font=dict(color=TEXT_MUTED, size=12),
+    # Identify rows with no responses.
+    for label, c in groups:
+        if sum(c.values()) == 0:
+            fig_dist.add_annotation(
+                x=50,
+                y=label,
+                showarrow=False,
+                text=f"No {label.lower()} in this selection",
+                font=dict(color=TEXT_MUTED, size=12),
             )
 
     apply_plotly_theme(fig_dist)
+
     fig_dist.update_layout(
         barmode="stack",
         height=200,
@@ -444,6 +476,7 @@ for label, c in groups:
         showlegend=False,
         bargap=0.35,
     )
+
     st.plotly_chart(fig_dist, use_container_width=True)
 
     # Legend: five colored segments, 1 (lowest) to 5 (highest).
@@ -454,20 +487,24 @@ for label, c in groups:
         f'</div>'
         for i in range(5)
     )
+
     st.markdown(
         f'<div style="display:flex; gap:6px;">{legend_segments}</div>'
         f'<div style="display:flex; justify-content:space-between; '
         f'color:{TEXT_MUTED}; font-size:0.85rem; margin-top:4px;">'
-        f'<span>Lowest confidence</span><span>Highest confidence</span></div>',
+        f'<span>Lowest confidence</span>'
+        f'<span>Highest confidence</span></div>',
         unsafe_allow_html=True,
     )
 
     n_correct = sum(correct_counts.values())
     n_incorrect = sum(incorrect_counts.values())
+
     st.caption(
         f"Based on {n_correct} correct and {n_incorrect} incorrect "
-        f"response{'s' if n_incorrect != 1 else ''} in this selection."
+        f"responses in this selection."
     )
+
 
 st.markdown(
     f"""
