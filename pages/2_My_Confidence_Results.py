@@ -79,6 +79,56 @@ avg_confidence = np.array(avg_confidence)
 # Calibration gap: confidence - (pct_correct/20). Positive = overconfident.
 calibration_gap = avg_confidence - (pct_correct / 20)
 
+# ── % correct vs. % confidence by Anchoring Concept ──────────────────────────
+correct_pct = [round(p) for p in pct_correct]
+confidence_pct = [round(c / 5 * 100) for c in avg_confidence]  # 1-5 rating as % of max
+
+st.markdown("### % Correct vs. % Confidence by Anchoring Concept")
+st.caption(
+    "Each pair of bars shows the percent of correct answers next to your average "
+    "confidence (rated 1 to 5) shown as a percent of the maximum rating."
+)
+
+fig_cmp = go.Figure()
+for name, values, color in [
+    ("% Correct", correct_pct, CC_COLOR),
+    ("% Confidence", confidence_pct, AC_COLOR),
+]:
+    fig_cmp.add_trace(go.Bar(
+        name=name,
+        x=ac_short,
+        y=values,
+        marker_color=color,
+        text=[f"{v}%" for v in values],
+        textposition="outside",
+        textfont=dict(color=TEXT),
+        hovertemplate=f"<b>%{{x}}</b><br>{name}: %{{y}}%<extra></extra>",
+    ))
+
+apply_plotly_theme(fig_cmp)
+fig_cmp.update_layout(
+    barmode="group",
+    height=380,
+    margin=dict(l=0, r=0, t=50, b=60),
+    yaxis=dict(range=[0, 110], title="Percent"),
+    xaxis=dict(tickangle=-30),
+    legend=dict(orientation="h", y=1.1, x=0),
+)
+st.plotly_chart(fig_cmp, use_container_width=True)
+
+st.markdown(
+    f"""
+    <div class="card">
+        <p style="color:{TEXT_MUTED}; font-size:0.85rem; line-height:1.6; margin:0;">
+            Look for Anchoring Concepts where confidence sits well above correctness. This may signal
+            times when an alternate conception feels convincing but is not the most scientifically
+            accurate response.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 # ── Summary charts ────────────────────────────────────────────────────────────
 col1, col2 = st.columns(2)
 
